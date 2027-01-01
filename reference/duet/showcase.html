@@ -37,7 +37,8 @@ button { font: inherit; color: inherit; }
 /* ===== شريط المرجع ===== */
 .refbar { background: var(--ink); color: var(--bg); font-size: var(--fs-small); }
 .refbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 48px; }
-.refbar p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.refbar p { min-width: 0; }
+.refbar .show-s { display: none; }
 .refbar-actions { display: flex; align-items: center; gap: var(--s-2); flex: none; }
 .refbar button {
   display: inline-flex; align-items: center; gap: var(--s-2); min-height: 36px; padding-inline: var(--s-3);
@@ -46,7 +47,7 @@ button { font: inherit; color: inherit; }
 }
 .refbar button[aria-pressed="true"] { background: var(--bg); color: var(--ink); }
 .refbar button:focus-visible { outline-color: var(--bg); }
-@media (max-width: 560px) { .refbar .hide-s { display: none; } }
+@media (max-width: 720px) { .refbar .hide-s { display: none; } .refbar .show-s { display: inline; } }
 
 /* ===== الأزرار ===== */
 .btn {
@@ -110,8 +111,9 @@ button { font: inherit; color: inherit; }
 
 [data-palette="night"] .stage, [data-palette="night"] .product-media { background: var(--surface); }
 .stage { position: relative; border-radius: var(--r-media); overflow: hidden; background: var(--sunken); display: grid; }
-.stage-art { position: relative; padding: 7% 5% 3%; }
-.stage-art svg { width: 100%; height: auto; }
+.stage-photo { position: relative; aspect-ratio: 4 / 5; max-height: min(62vh, 680px); width: 100%; }
+.stage-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: opacity var(--dur-ui) var(--ease-in-out); }
+.stage-photo img.is-out { opacity: 0; }
 .stage-bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3);
   padding: var(--s-4) var(--s-5); border-top: var(--hairline) solid var(--line);
@@ -131,12 +133,7 @@ button { font: inherit; color: inherit; }
 .glazes input:checked + span { border-color: var(--ink); color: var(--ink); }
 .glazes input:focus-visible + span { outline: var(--focus-w) solid var(--ink); outline-offset: var(--focus-offset); }
 @media (pointer: coarse) { .glazes span { min-height: 44px; } }
-@media (max-width: 560px) {
-  .stage-bar { display: grid; }
-  .glazes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--s-5)); padding-inline: var(--s-5); }
-  .glazes::-webkit-scrollbar { display: none; }
-  .glazes label { flex: none; }
-}
+@media (max-width: 560px) { .stage-bar { display: grid; padding-inline: var(--s-4); } }
 
 /* ===== الأرقام ===== */
 .facts { border-block: var(--hairline) solid var(--line); }
@@ -158,8 +155,7 @@ button { font: inherit; color: inherit; }
 .section-head p { color: var(--ink-2); max-width: 46ch; margin-top: var(--s-3); }
 
 /* ===== المتجر ===== */
-.filters { display: flex; gap: var(--s-2); overflow-x: auto; max-width: 100%; scrollbar-width: none; }
-.filters::-webkit-scrollbar { display: none; }
+.filters { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .chip {
   flex: none; min-height: 40px; padding-inline: var(--s-4); border-radius: var(--r-control);
   border: var(--hairline) solid var(--line); background: transparent; color: var(--ink-2); cursor: pointer; font-size: var(--fs-small);
@@ -172,8 +168,9 @@ button { font: inherit; color: inherit; }
 @media (min-width: 900px) { .products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .product { display: grid; gap: var(--s-3); align-content: start; }
 .product[hidden] { display: none; }
-.product-media { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-media); background: var(--sunken); overflow: hidden; display: grid; place-items: center; }
-.product-media svg { width: 80%; }
+.product-media { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-media); background: var(--sunken); overflow: hidden; }
+.product-media img { width: 100%; height: 100%; object-fit: cover; }
+.tag { z-index: 1; }
 .tag { position: absolute; inset-block-start: var(--s-3); inset-inline-start: var(--s-3); padding: 2px var(--s-2); border-radius: var(--r-control); background: var(--surface); font-size: 12px; }
 .product h3 { font-size: var(--fs-body); font-weight: var(--fw-strong); line-height: 1.4; }
 .product .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s-3); color: var(--ink-2); font-size: var(--fs-small); }
@@ -185,6 +182,11 @@ button { font: inherit; color: inherit; }
 @media (min-width: 960px) { .story { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); } }
 .story blockquote p { font-family: var(--font-head); font-size: var(--fs-h3); line-height: var(--lh-heading); font-weight: var(--fw-strong); max-width: 18ch; }
 .story blockquote footer { margin-top: var(--s-4); font-size: var(--fs-small); color: var(--ink-2); }
+.story-side { display: grid; gap: var(--s-6); align-content: start; }
+.story-photo { margin: 0; border-radius: var(--r-media); overflow: hidden; background: var(--sunken); aspect-ratio: 4 / 5; max-width: 460px; }
+.story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.credit { font-size: 12px; color: var(--ink-2); margin-top: var(--s-2); }
+.credit a { color: inherit; }
 .steps { border-top: var(--hairline) solid var(--line); }
 .steps li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-5); border-bottom: var(--hairline) solid var(--line); }
 .steps .d { color: var(--ink-2); font-size: var(--fs-small); padding-top: 3px; }
@@ -246,7 +248,7 @@ button { font: inherit; color: inherit; }
 /* ===== الفوتر ===== */
 .site-foot { margin-top: var(--section-gap); border-top: var(--hairline) solid var(--line); padding-block: var(--s-7) var(--s-6); }
 .foot-grid { display: grid; gap: var(--s-6); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 900px) { .foot-grid { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .foot-grid { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); } }
 .foot-grid .about { grid-column: 1 / -1; display: grid; gap: var(--s-3); max-width: 36ch; }
 @media (min-width: 900px) { .foot-grid .about { grid-column: auto; } }
 .foot-grid h3 { font-size: var(--fs-small); color: var(--ink-2); font-weight: 500; margin-bottom: var(--s-3); }
@@ -267,7 +269,7 @@ button { font: inherit; color: inherit; }
 .spec { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--s-3); align-items: baseline; padding-block: var(--s-2); border-bottom: var(--hairline) solid var(--line); }
 .spec:last-child { border-bottom: 0; }
 .mono { font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; color: var(--ink-2); direction: ltr; unicode-bidi: isolate; }
-.spec .sample { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spec .sample { min-width: 0; }
 .bars { display: grid; gap: var(--s-2); }
 .bars li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--s-3); align-items: center; }
 .bars i { display: block; height: 10px; width: var(--w); max-width: 100%; background: var(--ink); border-radius: 2px; }
@@ -328,9 +330,6 @@ button { font: inherit; color: inherit; }
 .js .reveal.in { opacity: 1; transform: none; transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)); }
 
 /* ===== الرسم ===== */
-.vessel .body { fill: var(--glaze); transition: fill var(--dur-ui) var(--ease-in-out); }
-.vessel .handle { stroke: color-mix(in srgb, var(--glaze) 82%, #000); transition: stroke var(--dur-ui) var(--ease-in-out); }
-.vessel .inner { fill: color-mix(in srgb, var(--glaze) 58%, #000); transition: fill var(--dur-ui) var(--ease-in-out); }
 
 /* ===== وضع القياسات ===== */
 .specs [data-spec] { position: relative; outline: 1px dashed var(--accent); outline-offset: 3px; }
@@ -359,31 +358,6 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#000" stop-opacity="0.24"/>
-      <stop offset="0.2" stop-color="#fff" stop-opacity="0.24"/>
-      <stop offset="0.42" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="0.78" stop-color="#000" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0.36"/>
-    </linearGradient>
-    <radialGradient id="floor" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#000" stop-opacity="0.26"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.05  0 0 0 -9 4.1" result="d0"/>
-      <feComponentTransfer in="d0" result="d"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
-      <feComposite in="d" in2="SourceGraphic" operator="in" result="dots"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dots"/></feMerge>
-    </filter>
-    <path id="p-cup" d="M58 92 L142 92 L136 206 Q134 218 121 218 L79 218 Q66 218 64 206 Z"/>
-    <path id="p-bowl" d="M24 146 Q24 214 100 214 Q176 214 176 146 Z"/>
-    <path id="p-vase" d="M88 34 L112 34 L112 76 C112 96 152 110 152 156 C152 196 138 218 118 218 L82 218 C62 218 48 196 48 156 C48 110 88 96 88 76 Z"/>
-    <path id="p-jug" d="M70 60 L130 60 L128 84 C150 104 154 146 146 180 C142 204 130 218 112 218 L88 218 C70 218 58 204 54 180 C46 146 50 104 72 84 Z"/>
-    <path id="p-handle" d="M140 96 C176 98 178 160 147 172" fill="none" stroke-width="11" stroke-linecap="round"/>
-  </defs>
   <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-bag" viewBox="0 0 20 20"><path d="M4.5 7h11l-.8 9.5a1 1 0 0 1-1 .9H6.3a1 1 0 0 1-1-.9zM7.5 7V6a2.5 2.5 0 0 1 5 0v1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 6.5h14M3 13.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
@@ -402,7 +376,7 @@ button { font: inherit; color: inherit; }
 
 <div class="refbar">
   <div class="wrap">
-    <p>عرض حي لمرجع Duet<span class="hide-s"> · متجر خيالي مبني على القواعد</span></p>
+    <p><span class="show-s">مرجع Duet</span><span class="hide-s">عرض حي لمرجع Duet · متجر خيالي مبني على القواعد</span></p>
     <div class="refbar-actions">
       <button type="button" id="specs-btn" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-ruler"/></svg>القياسات</button>
       <button type="button" id="opts-btn" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>الخيارات</button>
@@ -450,38 +424,17 @@ button { font: inherit; color: inherit; }
         </div>
       </div>
 
-      <figure class="stage reveal" style="--i:2" data-spec="media · r-media">
-        <div class="stage-art">
-          <svg viewBox="0 0 600 262" role="img" aria-labelledby="glaze-title" id="stage-svg">
-            <g class="vessel" style="--glaze: var(--g1)" transform="translate(30 30) scale(0.92)">
-              <ellipse cx="100" cy="222" rx="80" ry="9" fill="url(#floor)"/>
-              <use href="#p-handle" class="handle"/>
-              <use href="#p-jug" class="body" filter="url(#grain)"/>
-              <use href="#p-jug" fill="url(#shade)"/>
-              <ellipse cx="100" cy="60" rx="30" ry="6" class="inner"/>
-            </g>
-            <g class="vessel" style="--glaze: var(--g1)" transform="translate(190 -4) scale(1.14)">
-              <ellipse cx="100" cy="220" rx="66" ry="8" fill="url(#floor)"/>
-              <use href="#p-vase" class="body" filter="url(#grain)"/>
-              <use href="#p-vase" fill="url(#shade)"/>
-              <ellipse cx="100" cy="34" rx="12" ry="3" class="inner"/>
-            </g>
-            <g class="vessel" style="--glaze: var(--g1)" transform="translate(390 72) scale(0.84)">
-              <ellipse cx="100" cy="220" rx="62" ry="8" fill="url(#floor)"/>
-              <use href="#p-cup" class="body" filter="url(#grain)"/>
-              <use href="#p-cup" fill="url(#shade)"/>
-              <ellipse cx="100" cy="92" rx="42" ry="8" class="inner"/>
-            </g>
-          </svg>
+      <figure class="stage reveal" style="--i:2" data-spec="photo 4:5 · r-media">
+        <div class="stage-photo">
+          <img id="stage-img" src="img/sand-vases-900.webp" srcset="img/sand-vases-540.webp 540w, img/sand-vases-900.webp 900w" sizes="(min-width: 960px) 46vw, 100vw" width="900" height="1350" alt="ثلاث جرار بطلاء رملي على قاعدة جبس" fetchpriority="high" decoding="async">
         </div>
         <figcaption class="stage-bar">
           <p class="glaze-name" aria-live="polite"><span id="glaze-title">طلاء رملي</span><small id="glaze-note">مطفي، يبين لون الطين تحته</small></p>
           <fieldset class="glazes" data-spec="1 signature interaction">
             <legend class="vh">لون الطلاء</legend>
-            <label><input type="radio" name="glaze" value="sand" checked><span style="--g:#CDB89A">رملي</span></label>
-            <label><input type="radio" name="glaze" value="olive"><span style="--g:#5E6B45">زيتي</span></label>
-            <label><input type="radio" name="glaze" value="char"><span style="--g:#2F3032">فحمي</span></label>
-            <label><input type="radio" name="glaze" value="clay"><span style="--g:#A5583A">طيني</span></label>
+            <label><input type="radio" name="glaze" value="sand" checked><span style="--g:#D9C6AA">رملي</span></label>
+            <label><input type="radio" name="glaze" value="milk"><span style="--g:#E9E4DA">حليبي</span></label>
+            <label><input type="radio" name="glaze" value="char"><span style="--g:#2F2B28">فحمي</span></label>
           </fieldset>
         </figcaption>
       </figure>
@@ -503,13 +456,13 @@ button { font: inherit; color: inherit; }
       <div class="section-head reveal">
         <div>
           <h2 id="shop-title" class="h2" data-spec="H2 48→32 · lh 1.3">الدفعة الحالية</h2>
-          <p>أربع قطع من نفس الطين، وكل وحدة بطلاء مختلف.</p>
+          <p>أربع قطع من دفعة يناير. الطلاء ينحط باليد، فكل قطعة تختلف شوي عن الثانية.</p>
         </div>
         <div class="filters" role="group" aria-label="تصفية القطع">
           <button class="chip" type="button" data-f="all" aria-pressed="true">الكل</button>
-          <button class="chip" type="button" data-f="cup" aria-pressed="false">أكواب وأباريق</button>
-          <button class="chip" type="button" data-f="bowl" aria-pressed="false">صحون</button>
+          <button class="chip" type="button" data-f="jar" aria-pressed="false">جرار</button>
           <button class="chip" type="button" data-f="vase" aria-pressed="false">مزهريات</button>
+          <button class="chip" type="button" data-f="jug" aria-pressed="false">أباريق</button>
         </div>
       </div>
       <ul class="products" id="products" data-spec="gap --gutter · ratio 4:5"></ul>
@@ -518,12 +471,15 @@ button { font: inherit; color: inherit; }
 
   <section class="section" id="story" aria-labelledby="story-title">
     <div class="wrap story">
-      <div class="reveal">
+      <div class="story-side reveal">
         <h2 id="story-title" class="vh">من الطين للطاولة</h2>
         <blockquote>
           <p data-spec="H3 32→26">نبغى القطعة تنستخدم كل صباح، مو تنحط على رف.</p>
           <footer>من ملاحظات الاستوديو</footer>
         </blockquote>
+        <figure class="story-photo">
+          <img src="img/wheel-900.webp" srcset="img/wheel-540.webp 540w, img/wheel-900.webp 900w" sizes="(min-width: 960px) 460px, 100vw" width="900" height="1350" alt="يدين عليها طين تشكّل جرة على الدولاب" loading="lazy" decoding="async">
+        </figure>
       </div>
       <ol class="steps reveal" style="--i:1">
         <li><span class="d">أسبوع 1</span><div><h3>التشكيل</h3><p>نشكّل القطعة على الدولاب، ونخليها تنشف ببطء عشان ما تتشقق.</p></div></li>
@@ -605,8 +561,9 @@ button { font: inherit; color: inherit; }
       <div><h3>المتجر</h3><ul><li><a href="#shop">الدفعة الحالية</a></li><li><a href="#faq">الشحن والاسترجاع</a></li></ul></div>
       <div><h3>الاستوديو</h3><ul><li><a href="#story">طريقتنا</a></li><li><a href="#workshop">الورش</a></li></ul></div>
       <div><h3>المرجع</h3><ul><li><a href="#system">الأرقام</a></li><li><a href="README.md">README</a></li><li><a href="SITES.md">المواقع</a></li></ul></div>
+      <div><h3>الصور</h3><ul><li><a href="https://unsplash.com/@yana_hurska" rel="noopener">Yana Hurska</a></li><li><a href="https://unsplash.com/@courtneymcook" rel="noopener">Courtney Cook</a></li><li><a href="img/CREDITS.md">كل صورة ومصدرها</a></li></ul></div>
     </div>
-    <div class="foot-legal"><span>كل النصوص والرسوم هنا مكتوبة ومرسومة لهذا المرجع.</span><span class="num">2027</span></div>
+    <div class="foot-legal"><span>النصوص مكتوبة لهذا المرجع. الصور من Unsplash، وأسماء المصورين تحت «الصور».</span><span class="num">2027</span></div>
   </div>
 </footer>
 
@@ -695,16 +652,15 @@ button { font: inherit; color: inherit; }
 
   /* ---------- البيانات ---------- */
   const glazes = {
-    sand:  { c: '#CDB89A', t: 'طلاء رملي', n: 'مطفي، يبين لون الطين تحته' },
-    olive: { c: '#5E6B45', t: 'طلاء زيتي', n: 'لامع خفيف، يغمق عند الحواف' },
-    char:  { c: '#2F3032', t: 'طلاء فحمي', n: 'مطفي، تطلع فيه نقط الحديد' },
-    clay:  { c: '#A5583A', t: 'طلاء طيني', n: 'نص لامع، لونه يتغير مع الحرارة' }
+    sand: { t: 'طلاء رملي', n: 'مطفي، يبين لون الطين تحته', img: 'sand-vases', alt: 'ثلاث جرار بطلاء رملي على قاعدة جبس', pos: '50% 62%' },
+    milk: { t: 'طلاء حليبي', n: 'أبيض دافي، ملمسه خشن مثل الحجر', img: 'white-jar', alt: 'جرة بطلاء حليبي على أرضية إسمنت', pos: '50% 74%' },
+    char: { t: 'طلاء فحمي', n: 'مطفي، تطلع فيه نقط الحديد', img: 'char-vase', alt: 'مزهرية فحمية بثلاث عرى على قاعدة جبس', pos: '30% 56%' }
   };
   const products = [
-    { id: 'p1', k: 'cup',  shape: 'p-cup',  name: 'كوب الصباح',   glaze: 'sand',  price: 95,  tag: 'باقي 6', rim: [100, 92, 42, 8] },
-    { id: 'p2', k: 'bowl', shape: 'p-bowl', name: 'صحن عميق',     glaze: 'olive', price: 140, tag: '',       rim: [100, 146, 76, 14] },
-    { id: 'p3', k: 'vase', shape: 'p-vase', name: 'مزهرية طويلة', glaze: 'char',  price: 260, tag: 'جديد',   rim: [100, 34, 12, 3] },
-    { id: 'p4', k: 'cup',  shape: 'p-jug',  name: 'إبريق صغير',   glaze: 'clay',  price: 210, tag: '',       rim: [100, 60, 30, 6] }
+    { id: 'p1', k: 'jar',  name: 'طقم ثلاث جرار',   glaze: 'sand', price: 480, tag: 'باقي 3', img: 'sand-trio',      alt: 'ثلاث جرار رملية بأشكال مختلفة' },
+    { id: 'p2', k: 'jar',  name: 'جرة الحليب',      glaze: 'milk', price: 220, tag: '',       img: 'white-jar',      alt: 'جرة بطلاء حليبي' },
+    { id: 'p3', k: 'vase', name: 'مزهرية بثلاث عرى', glaze: 'char', price: 260, tag: 'جديد',   img: 'held-vase-wall', alt: 'يد تمسك مزهرية فحمية بثلاث عرى قدام جدار طين' },
+    { id: 'p4', k: 'jug',  name: 'إبريق الماء',      glaze: 'char', price: 310, tag: '',       img: 'hands-jug',      alt: 'يدين تمسك إبريق فحمي بعنق طويل' }
   ];
   const faqs = [
     ['القطع تتحمل غسالة الصحون والمايكرويف؟', 'إيه. الطلاء ينحرق على حرارة عالية، فما يتأثر بالغسالة ولا المايكرويف. بس لا تنقلها من الثلاجة للفرن على طول.'],
@@ -717,15 +673,7 @@ button { font: inherit; color: inherit; }
     <li class="product reveal" style="--i:${i}" data-k="${p.k}">
       <div class="product-media">
         ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}
-        <svg viewBox="0 0 200 250" role="img" aria-label="${esc(p.name)}، ${esc(glazes[p.glaze].t)}">
-          <g class="vessel" style="--glaze:${glazes[p.glaze].c}">
-            <ellipse cx="100" cy="224" rx="76" ry="9" fill="url(#floor)"/>
-            ${p.shape === 'p-jug' ? '<use href="#p-handle" class="handle"/>' : ''}
-            <use href="#${p.shape}" class="body" filter="url(#grain)"/>
-            <use href="#${p.shape}" fill="url(#shade)"/>
-            <ellipse cx="${p.rim[0]}" cy="${p.rim[1]}" rx="${p.rim[2]}" ry="${p.rim[3]}" class="inner"/>
-          </g>
-        </svg>
+        <img src="img/${p.img}-540.webp" srcset="img/${p.img}-540.webp 540w, img/${p.img}-900.webp 900w" sizes="(min-width: 900px) 22vw, 50vw" width="540" height="810" alt="${esc(p.alt)}" loading="lazy" decoding="async">
       </div>
       <h3>${esc(p.name)}</h3>
       <p class="meta"><span>${esc(glazes[p.glaze].t)}</span><span class="price num">${p.price} ريال</span></p>
@@ -740,15 +688,25 @@ button { font: inherit; color: inherit; }
     </div>`).join('');
 
   /* ---------- الطلاء: التفاعل المميز ---------- */
-  const stage = $('stage-svg');
+  const stageImg = $('stage-img');
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'reduce';
   const setGlaze = (g) => {
     const d = glazes[g];
-    stage.style.setProperty('--g1', d.c);
     $('glaze-title').textContent = d.t;
     $('glaze-note').textContent = d.n;
+    const swap = () => {
+      stageImg.srcset = `img/${d.img}-540.webp 540w, img/${d.img}-900.webp 900w`;
+      stageImg.src = `img/${d.img}-900.webp`;
+      stageImg.alt = d.alt;
+      stageImg.style.objectPosition = d.pos;
+    };
+    if (reduce()) { swap(); return; }
+    stageImg.classList.add('is-out');
+    setTimeout(() => { swap(); stageImg.decode().catch(() => {}).then(() => stageImg.classList.remove('is-out')); }, 160);
   };
   document.querySelectorAll('input[name="glaze"]').forEach((r) => r.addEventListener('change', () => setGlaze(r.value)));
-  setGlaze('sand');
+  // نحمّل صور الطلاءات بعد ما تخلص الصفحة، عشان التبديل يكون فوري
+  addEventListener('load', () => Object.values(glazes).forEach((d) => { const i = new Image(); i.src = `img/${d.img}-900.webp`; }));
 
   /* ---------- التصفية ---------- */
   const chips = [...document.querySelectorAll('.chip')];
