@@ -45,6 +45,8 @@
 | [Tripmate](https://tripmate-travel.framer.website) | زر دائري فيه دائرة سهم، وزر ثانوي بإطار | — | شفته |
 | [Sfumato](https://sfumato-portfolio.framer.website) و[Theo Bennett](https://theobennett.framer.website) | روابط نصية بدل الأزرار في أول الصفحة | — | شفته |
 | [Agrumea](https://www.agrumeafarm.it/en) | نافذة الكوكيز: "قبول" و"رفض" بنفس الوزن والشكل | — | شفته |
+| [Polène](https://www.polene-paris.com) | نافذة الكوكيز: «Refuser» بنفس وزن «Accepter». زر صوت وزر إيقاف دائريين فوق الفيديو | — | شفته |
+| [Oura](https://ouraring.com) | زر «Shop» الأزرق هو الوحيد الملون في أول الصفحة. السلة أيقونة في دائرة بإطار رفيع | — | شفته، ما قسته |
 | [الدرعية](https://www.diriyah.sa/ar) | نموذج "خطط لرحلتك": عنوان فوق كل حقل، وأزرار + و− للعدد، وزر الإرسال معطّل لين تكمل | — | قريته في بنية الصفحة (accessibility tree)، ما شفته بعيني ولا قسته |
 
 ما قست حقول إدخال في أي موقع. صفحة Tripmate فيها قسم "Input field" بس ما قرأت أرقامه. **ما قسته**.

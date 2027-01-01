@@ -30,10 +30,13 @@
 | [Foldex](https://foldex.framer.website) | فكرة الكولاج (صور مثبتة بمشابك) هي اللي تقود كل الصور | — | شفته |
 | [Mado](https://lively-plans-496995.framer.app/destinations) | صور صغيرة داخل صفوف القائمة | عرض 160، زاوية قرابة 12 | تقدير |
 | [Theo Bennett](https://theobennett.framer.website) | صورة واحدة درامية تملى الشاشة على خلفية سوداء | — | شفته |
+| [Polène](https://www.polene-paris.com) | شنط مقصوصة على أبيض، كلها بنفس الإضاءة ونفس المسافة حولها | — | شفته، ما قسته |
+| [Oura](https://ouraring.com/store) | كل لون خاتم له صورة منتج مقصوصة، وصورة ثانية على يد حقيقية | — | شفته (والصورة الثانية قريتها في بنية الصفحة) |
 
 ![Sfumato: المنتج هو الصورة](../shots/sfumato-home.jpg)
 ![Agrumea: صور مقصوصة بنفس الإضاءة](../shots/agrumea-hero.jpg)
 ![Linear: واجهة المنتج هي الصورة](../shots/linear-hero.jpg)
+![Oura: نفس الإضاءة في كل صور المنتج](../shots/oura-products.jpg)
 
 ## الغلط اللي نتجنبه
 
