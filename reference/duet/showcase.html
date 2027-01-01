@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-palette="paper" data-accent="green" data-type="plex" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرجع التصميم · Duet</title>
+<meta name="description" content="عرض بصري لمرجع التصميم: الخطوط والمسافات والألوان والصور والأزرار والحركة والجوال و RTL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans:wght@400..600&family=Newsreader:opsz,wght@6..72,400..600&family=Noto+Kufi+Arabic:wght@400..600&family=Noto+Naskh+Arabic:wght@400..600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* ===== محاكاة تقليل الحركة من لوحة الخيارات ===== */
+html[data-motion="reduce"] {
+  --dur-micro: 0ms; --dur-ui: 0ms; --dur-reveal: 0ms; --stagger: 0ms; --reveal-shift: 0px;
+}
+
+/* ===== أساس ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--s-6); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+:focus-visible { outline: var(--focus-w) solid var(--ink); outline-offset: var(--focus-offset); }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.mono { font-family: var(--font-mono), ui-monospace, monospace; font-size: var(--fs-label); line-height: var(--lh-label); }
+.label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-label); line-height: var(--lh-label);
+  color: var(--ink-2);
+}
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.icon { width: 1em; height: 1em; flex: none; }
+[dir="rtl"] { --dir-flip: -1; }
+[dir="ltr"] { --dir-flip: 1; }
+.icon-dir { transform: scaleX(var(--dir-flip, 1)); }
+
+/* ===== الهيكل ===== */
+.skip {
+  position: absolute; inset-inline-start: var(--s-4); top: var(--s-4); z-index: 20;
+  padding: var(--s-2) var(--s-4); background: var(--ink); color: var(--bg);
+  border-radius: var(--r-control); transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+.page {
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  min-height: var(--header-h);
+  border-bottom: var(--hairline) solid var(--line);
+}
+.brand { display: flex; align-items: baseline; gap: var(--s-3); font-weight: var(--fw-strong); }
+.layout { display: grid; gap: var(--s-7); padding-block: var(--s-7) var(--s-9); }
+@media (min-width: 1100px) {
+  .layout { grid-template-columns: 248px minmax(0, 1fr); gap: var(--s-8); }
+  .aside { position: sticky; top: var(--s-5); align-self: start; max-height: calc(100vh - 2 * var(--s-5)); overflow: auto; }
+}
+
+/* ===== لوحة الخيارات ===== */
+.aside { display: grid; gap: var(--s-6); }
+.toc ol { display: grid; gap: var(--s-1); counter-reset: toc; }
+.toc a {
+  display: flex; gap: var(--s-3); padding-block: var(--s-1);
+  color: var(--ink-2); text-decoration: none; font-size: var(--fs-small);
+}
+.toc a::before { counter-increment: toc; content: counter(toc, decimal-leading-zero); font-family: var(--font-mono), monospace; font-size: var(--fs-label); padding-top: 2px; }
+.toc a[aria-current="true"] { color: var(--ink); }
+.toc a:hover { color: var(--ink); }
+@media (max-width: 1099px) { .toc { display: none; } }
+
+.controls { display: grid; gap: var(--s-5); border-top: var(--hairline) solid var(--line); padding-top: var(--s-5); }
+.controls > p { color: var(--ink-2); font-size: var(--fs-small); }
+.control { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--s-2); }
+.control legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--fs-small); font-weight: var(--fw-strong); }
+.seg { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: var(--control-h-sm); padding-inline: var(--s-3);
+  border: var(--hairline) solid var(--line); border-radius: var(--r-control);
+  font-size: var(--fs-small); color: var(--ink-2);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.seg input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.seg input:focus-visible + span { outline: var(--focus-w) solid var(--ink); outline-offset: var(--focus-offset); }
+.seg input:hover:not(:checked) + span { border-color: var(--field-border); color: var(--ink); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.switch { display: flex; align-items: center; gap: var(--s-3); font-size: var(--fs-small); cursor: pointer; }
+.switch input { width: 18px; height: 18px; accent-color: var(--ink); margin: 0; }
+
+/* ===== الأقسام ===== */
+.section { padding-top: var(--section-gap); }
+.section:first-child { padding-top: 0; }
+.section-head { display: grid; gap: var(--s-3); max-width: var(--measure); margin-bottom: var(--s-7); }
+.section-head h2 {
+  font-family: var(--font-head);
+  font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: var(--track-heading);
+  font-weight: var(--fw-strong);
+}
+.section-head p { color: var(--ink-2); font-size: var(--fs-body-l); }
+.rule-link { font-size: var(--fs-small); color: var(--ink-2); }
+h3.sub {
+  font-size: var(--fs-h5); line-height: var(--lh-heading); font-weight: var(--fw-strong);
+  margin-bottom: var(--s-4);
+}
+.block + .block { margin-top: var(--s-8); }
+
+/* ===== الافتتاحية ===== */
+.hero { display: grid; gap: var(--s-5); padding-bottom: var(--s-8); border-bottom: var(--hairline) solid var(--line); }
+.hero h1 {
+  font-family: var(--font-head);
+  font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--track-display);
+  font-weight: var(--fw-strong); max-width: 14ch;
+}
+.hero .lead { font-size: var(--fs-body-l); color: var(--ink-2); max-width: 56ch; }
+.meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.principles { display: grid; gap: 0; margin-top: var(--s-8); border-top: var(--hairline) solid var(--line); }
+@media (min-width: 720px) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); } }
+@media (min-width: 1280px) { .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.principles li { display: grid; gap: var(--s-2); padding-block: var(--s-5); border-bottom: var(--hairline) solid var(--line); }
+.principles h3 { font-size: var(--fs-h5); line-height: var(--lh-heading); font-weight: var(--fw-strong); }
+.principles p { color: var(--ink-2); font-size: var(--fs-small); }
+
+/* ===== الخطوط ===== */
+.specimen { border-top: var(--hairline) solid var(--line); }
+.specimen-row {
+  display: grid; gap: var(--s-2) var(--s-6); align-items: baseline;
+  padding-block: var(--s-5); border-bottom: var(--hairline) solid var(--line);
+}
+@media (min-width: 900px) {
+  .specimen-row { grid-template-columns: 148px minmax(0, 1fr) minmax(0, 1fr); }
+  .specimen-row.stack { grid-template-columns: 148px minmax(0, 1fr); }
+  .specimen-row.stack .sample + .sample { grid-column: 2; }
+}
+.specimen-row .label { display: grid; gap: 2px; }
+.sample { min-width: 0; overflow-wrap: anywhere; }
+.t-display { font-family: var(--font-head); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--track-display); font-weight: var(--fw-strong); }
+.t-h1 { font-family: var(--font-head); font-size: var(--fs-h1); line-height: var(--lh-heading); letter-spacing: var(--track-heading); font-weight: var(--fw-strong); }
+.t-h2 { font-family: var(--font-head); font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: var(--track-heading); font-weight: var(--fw-strong); }
+.t-h3 { font-family: var(--font-head); font-size: var(--fs-h3); line-height: var(--lh-heading); font-weight: var(--fw-strong); }
+.t-body-l { font-size: var(--fs-body-l); line-height: var(--lh-body); }
+.t-body { font-size: var(--fs-body); line-height: var(--lh-body); }
+.t-small { font-size: var(--fs-small); line-height: var(--lh-body); color: var(--ink-2); }
+.t-label { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.t-label[lang="en"] { text-transform: uppercase; letter-spacing: var(--track-label); }
+.note {
+  display: grid; gap: var(--s-2); margin-top: var(--s-6); padding: var(--s-5);
+  background: var(--surface); border: var(--hairline) solid var(--line); border-radius: var(--r-card);
+  max-width: var(--measure);
+}
+.note strong { font-weight: var(--fw-strong); }
+.do-dont { display: grid; gap: var(--s-4); margin-top: var(--s-5); }
+@media (min-width: 720px) { .do-dont { grid-template-columns: 1fr 1fr; } }
+.do-dont figure { display: grid; gap: var(--s-3); padding: var(--s-5); border: var(--hairline) solid var(--line); border-radius: var(--r-card); }
+.do-dont figcaption { font-size: var(--fs-small); color: var(--ink-2); }
+.tracked { letter-spacing: 0.2em; }
+
+/* ===== المسافات ===== */
+.scale { display: grid; gap: var(--s-2); }
+.scale li { display: grid; grid-template-columns: 56px 48px minmax(0, 1fr); align-items: center; gap: var(--s-4); }
+.bar { height: 12px; background: var(--ink); border-radius: 2px; width: var(--w); max-width: 100%; }
+.grid-demo {
+  position: relative; aspect-ratio: 16 / 6; min-height: 180px;
+  border: var(--hairline) solid var(--line); border-radius: var(--r-card); background: var(--surface); overflow: hidden;
+}
+.grid-demo .cols {
+  position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr);
+  gap: calc(var(--gutter) * 0.5); padding-inline: calc(var(--page-margin) * 0.5);
+}
+.grid-demo .cols span { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.grid-demo .tag { position: absolute; inset-block-end: var(--s-3); inset-inline-start: var(--s-3); }
+.proximity { display: grid; gap: var(--s-4); margin-top: var(--s-5); }
+@media (min-width: 720px) { .proximity { grid-template-columns: 1fr 1fr; } }
+.prox-card { padding: var(--s-5); border: var(--hairline) solid var(--line); border-radius: var(--r-card); display: grid; align-content: start; }
+.prox-card .label { margin-bottom: var(--s-4); }
+.prox-good h4 { margin-bottom: var(--s-2); }
+.prox-good p + h4 { margin-top: var(--s-7); }
+.prox-bad h4 { margin-bottom: var(--s-6); }
+.prox-bad p + h4 { margin-top: var(--s-6); }
+.prox-card h4 { font-size: var(--fs-h5); line-height: var(--lh-heading); }
+.prox-card p { color: var(--ink-2); font-size: var(--fs-small); }
+
+.grid-overlay {
+  position: fixed; inset: 0; z-index: 30; pointer-events: none;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter);
+  max-width: calc(var(--content-max) + 2 * var(--page-margin)); margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.grid-overlay[hidden] { display: none; }
+.grid-overlay span { background: color-mix(in srgb, var(--accent) 10%, transparent); border-inline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.grid-overlay span:nth-child(n+5) { display: none; }
+@media (min-width: 768px) { .grid-overlay { grid-template-columns: repeat(12, 1fr); } .grid-overlay span:nth-child(n+5) { display: block; } }
+
+/* ===== الألوان ===== */
+.swatches { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+.swatch { display: grid; gap: var(--s-2); }
+.chip-color {
+  aspect-ratio: 4 / 3; border-radius: var(--r-card); background: var(--c);
+  border: var(--hairline) solid var(--line);
+}
+.swatch-name { font-weight: var(--fw-strong); font-size: var(--fs-small); }
+.swatch dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s-3); }
+.swatch dt { color: var(--ink-2); font-size: var(--fs-label); }
+.swatch dd { font-family: var(--font-mono), monospace; font-size: var(--fs-label); }
+.verdict { display: inline-flex; align-items: center; gap: var(--s-1); }
+.verdict[data-state="pass"] { color: var(--ok); }
+.verdict[data-state="fail"] { color: var(--error); }
+.verdict[data-state="decor"] { color: var(--ink-2); }
+.status-row { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+.status {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: var(--control-h-sm); padding-inline: var(--s-3);
+  border-radius: var(--r-control); font-size: var(--fs-small);
+  background: color-mix(in srgb, var(--c) 12%, var(--surface));
+  border: var(--hairline) solid color-mix(in srgb, var(--c) 40%, var(--surface));
+}
+.status .icon { color: var(--c); }
+
+/* ===== الصور ===== */
+.frames { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; }
+.frame { display: grid; gap: var(--s-2); }
+.ph {
+  position: relative; overflow: hidden; border-radius: var(--r-media);
+  background:
+    linear-gradient(135deg, transparent 49.6%, var(--line) 49.6% 50.4%, transparent 50.4%),
+    linear-gradient(45deg, transparent 49.6%, var(--line) 49.6% 50.4%, transparent 50.4%),
+    var(--sunken);
+  display: grid; place-items: center; color: var(--ink-2); font-size: var(--fs-small);
+}
+.ph span { background: var(--sunken); padding: var(--s-1) var(--s-2); border-radius: var(--r-control); }
+.r-4x5 { aspect-ratio: 4 / 5; }
+.r-3x2 { aspect-ratio: 3 / 2; }
+.r-16x9 { aspect-ratio: 16 / 9; }
+.overlay-demo {
+  position: relative; margin-top: var(--s-6); border-radius: var(--r-media); overflow: hidden;
+  aspect-ratio: 21 / 9; min-height: 260px; display: grid; align-items: end;
+  background:
+    radial-gradient(60% 80% at 25% 30%, color-mix(in srgb, var(--accent) 55%, #d8cbb5) 0%, transparent 70%),
+    radial-gradient(50% 60% at 80% 70%, #c9b89a 0%, transparent 70%),
+    linear-gradient(180deg, #e9dfcf, #b9a588);
+}
+.overlay-demo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to left, rgb(12 13 15 / 0.72) 0%, rgb(12 13 15 / 0.4) 40%, transparent 70%);
+}
+[dir="ltr"] .overlay-demo::after { background: linear-gradient(to right, rgb(12 13 15 / 0.72) 0%, rgb(12 13 15 / 0.4) 40%, transparent 70%); }
+.overlay-demo .copy { position: relative; z-index: 1; padding: var(--s-6); color: #FFFFFF; max-width: 36ch; display: grid; gap: var(--s-2); }
+.overlay-demo .copy h4 { font-size: var(--fs-h3); line-height: var(--lh-heading); font-weight: var(--fw-strong); }
+.overlay-demo .copy p { font-size: var(--fs-small); opacity: 0.92; }
+.overlay-demo .stand-in { position: absolute; inset-block-start: var(--s-3); inset-inline-end: var(--s-3); z-index: 1; color: #1B1A17; background: rgb(255 255 255 / 0.8); padding: 2px var(--s-2); border-radius: var(--r-control); }
+
+/* ===== الأزرار ===== */
+.btn {
+  --h: var(--control-h); --pad: var(--control-pad);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: var(--h); padding-inline: var(--pad);
+  border: var(--hairline) solid transparent; border-radius: var(--r-control);
+  font: inherit; font-size: 15px; font-weight: var(--fw-strong); line-height: 1.2;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+.btn-sm { --h: var(--control-h-sm); --pad: var(--s-3); font-size: var(--fs-small); font-weight: 500; }
+.btn-lg { --h: var(--control-h-lg); --pad: var(--control-pad-lg); font-size: 16px; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover, .btn-primary.is-hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--field-border); }
+.btn-secondary:hover, .btn-secondary.is-hover { background: var(--sunken); }
+.btn-text { background: transparent; color: var(--ink); padding-inline: 0; min-height: var(--control-h-sm); }
+.btn-text:hover, .btn-text.is-hover { color: var(--ink-2); }
+.btn-text .icon { transition: translate var(--dur-micro) var(--ease-out); }
+.btn-text:hover .icon { translate: calc(var(--dir-flip, 1) * 3px) 0; }
+.btn:active, .btn.is-active { transform: scale(0.98); }
+.btn.is-focus { outline: var(--focus-w) solid var(--ink); outline-offset: var(--focus-offset); }
+.btn:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; transform: none; }
+.btn-primary:disabled { background: var(--sunken); color: var(--ink-3); }
+.btn-secondary:disabled { color: var(--ink-3); border-color: var(--line); background: transparent; }
+.btn[aria-busy="true"] { cursor: progress; }
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-inline-end-color: transparent;
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-inline-end-color: currentColor; opacity: 0.5; } }
+html[data-motion="reduce"] .spinner { animation: none; border-inline-end-color: currentColor; opacity: 0.5; }
+
+.btn-table { width: 100%; border-collapse: collapse; }
+.btn-table-wrap { overflow-x: auto; border: var(--hairline) solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.btn-table th, .btn-table td { padding: var(--s-4); text-align: start; border-bottom: var(--hairline) solid var(--line); vertical-align: middle; }
+.btn-table tr:last-child td { border-bottom: 0; }
+.btn-table th { font-weight: 500; }
+.btn-table thead th { font-family: var(--font-mono), monospace; font-size: var(--fs-label); color: var(--ink-2); font-weight: 400; }
+.sizes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.size-item { display: grid; justify-items: start; gap: var(--s-2); }
+
+/* ===== النموذج ===== */
+.form {
+  display: grid; gap: var(--s-5); max-width: 560px; padding: var(--s-6);
+  background: var(--surface); border: var(--hairline) solid var(--line); border-radius: var(--r-card);
+}
+.field { display: grid; gap: var(--s-2); }
+.field label, .field .legend { font-size: var(--fs-small); font-weight: var(--fw-strong); }
+.field .hint { font-size: var(--fs-small); color: var(--ink-2); }
+.input, .select {
+  width: 100%; min-height: var(--control-h-lg); padding-inline: var(--s-4);
+  font: inherit; color: var(--ink); background: var(--bg);
+  border: var(--hairline) solid var(--field-border); border-radius: var(--r-control);
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.input::placeholder { color: var(--ink-2); }
+.input:hover, .select:hover { border-color: var(--ink-2); }
+.input:focus-visible, .select:focus-visible { outline: var(--focus-w) solid var(--ink); outline-offset: var(--focus-offset); border-color: var(--ink); }
+.input[aria-invalid="true"] { border-color: var(--error); }
+.error { display: flex; align-items: flex-start; gap: var(--s-2); color: var(--error); font-size: var(--fs-small); }
+.error[hidden] { display: none; }
+.error .icon { margin-top: 0.3em; }
+.check { display: flex; align-items: flex-start; gap: var(--s-3); font-size: var(--fs-small); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.form-status { font-size: var(--fs-small); color: var(--ok); }
+.cols-2 { display: grid; gap: var(--s-7); }
+@media (min-width: 1000px) { .cols-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* ===== الحركة ===== */
+.motion-grid { display: grid; gap: var(--s-4); }
+@media (min-width: 900px) { .motion-grid { grid-template-columns: 1fr 1fr; } }
+.demo { padding: var(--s-5); border: var(--hairline) solid var(--line); border-radius: var(--r-card); background: var(--surface); display: grid; gap: var(--s-4); align-content: start; }
+.demo-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+.demo-head h4 { font-size: var(--fs-body); font-weight: var(--fw-strong); }
+.reveal-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); }
+.reveal-items li { height: 72px; border-radius: var(--r-media); background: var(--sunken); border: var(--hairline) solid var(--line); }
+.js .reveal-items.is-pending li { opacity: 0; transform: translateY(var(--reveal-shift)); }
+.reveal-items.is-in li {
+  opacity: 1; transform: none;
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(var(--i) * var(--stagger));
+}
+.disclosure-btn {
+  display: flex; width: 100%; justify-content: space-between; align-items: center; gap: var(--s-3);
+  min-height: var(--control-h-lg); padding: 0; background: none; border: 0; border-bottom: var(--hairline) solid var(--line);
+  font: inherit; font-weight: var(--fw-strong); color: var(--ink); cursor: pointer; text-align: start;
+}
+.disclosure-btn .icon { transition: rotate var(--dur-ui) var(--ease-in-out); }
+.disclosure-btn[aria-expanded="true"] .icon { rotate: 180deg; }
+.disclosure-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-ui) var(--ease-in-out); }
+.disclosure-panel > div { overflow: hidden; }
+.disclosure-panel.is-open { grid-template-rows: 1fr; }
+.disclosure-panel p { padding-block: var(--s-3); color: var(--ink-2); font-size: var(--fs-small); }
+.toast {
+  position: fixed; z-index: 40; inset-block-end: var(--s-5); inset-inline-start: var(--page-margin);
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-3) var(--s-4); max-width: min(420px, calc(100vw - 2 * var(--page-margin)));
+  background: var(--ink); color: var(--bg); border-radius: var(--r-control); font-size: var(--fs-small);
+  opacity: 0; transform: translateY(var(--reveal-shift)); visibility: hidden;
+  transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s linear var(--dur-ui);
+}
+.toast.is-shown { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.motion-table { width: 100%; border-collapse: collapse; margin-top: var(--s-6); }
+.motion-table th, .motion-table td { text-align: start; padding: var(--s-3) 0; border-bottom: var(--hairline) solid var(--line); font-size: var(--fs-small); }
+.motion-table th { font-weight: 500; color: var(--ink-2); }
+.rm-state { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+
+/* ظهور الأقسام أول مرة فقط */
+.js .section.is-pending > * { opacity: 0; transform: translateY(var(--reveal-shift)); }
+.section.is-in > * { opacity: 1; transform: none; transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+
+/* ===== الجوال و RTL ===== */
+.phones { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(280px, 340px)); }
+.phone { border: var(--hairline) solid var(--line); border-radius: var(--r-card); background: var(--surface); overflow: hidden; }
+.phone-cap { padding: var(--s-2) var(--s-4); border-bottom: var(--hairline) solid var(--line); }
+.phone-top { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-bottom: var(--hairline) solid var(--line); }
+.phone-top .logo { font-weight: var(--fw-strong); margin-inline-end: auto; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -6px; padding: 0;
+  background: none; border: 0; color: var(--ink); border-radius: var(--r-control); cursor: pointer;
+}
+.phone-body { padding: var(--s-4); display: grid; gap: var(--s-3); }
+.phone-body h4 { font-size: var(--fs-h5); line-height: var(--lh-heading); }
+.phone-list li { display: flex; align-items: center; gap: var(--s-3); min-height: 48px; border-bottom: var(--hairline) solid var(--line); }
+.phone-list li span:first-child { margin-inline-end: auto; }
+.phone-list .icon { color: var(--ink-2); }
+.phone .btn { width: 100%; }
+.mirror-list { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+@media (min-width: 720px) { .mirror-list { grid-template-columns: 1fr 1fr; } }
+.mirror-list > div { padding: var(--s-5); border: var(--hairline) solid var(--line); border-radius: var(--r-card); }
+.mirror-list ul { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
+.mirror-list li { display: flex; align-items: center; gap: var(--s-3); font-size: var(--fs-small); }
+.mirror-list li .icon { width: 20px; height: 20px; }
+
+/* ===== القرارات ===== */
+.decisions { border-top: var(--hairline) solid var(--line); }
+.decisions li { display: grid; gap: var(--s-1) var(--s-5); padding-block: var(--s-4); border-bottom: var(--hairline) solid var(--line); }
+@media (min-width: 720px) { .decisions li { grid-template-columns: 200px minmax(0, 1fr) auto; align-items: baseline; } }
+.decisions .now { font-family: var(--font-mono), monospace; font-size: var(--fs-small); }
+.code {
+  display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-6);
+  padding: var(--s-4); background: var(--sunken); border-radius: var(--r-card);
+}
+.code code { font-family: var(--font-mono), monospace; font-size: var(--fs-small); direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; flex: 1 1 280px; }
+
+.footer { margin-top: var(--section-gap); padding-block: var(--s-6); border-top: var(--hairline) solid var(--line); display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); color: var(--ink-2); font-size: var(--fs-small); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 20 20"><path d="M10 6v5m0 3v.01M10 2.5 18 17H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 20 20"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M16 10H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="grid-overlay" id="grid-overlay" hidden aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><span>مرجع التصميم</span><span class="label ltr" lang="en">Duet · v1</span></div>
+    <a class="btn btn-text" href="README.md">اقرأ المرجع <svg class="icon icon-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </header>
+
+  <div class="layout">
+    <aside class="aside" aria-label="الفهرس والخيارات">
+      <nav class="toc" aria-label="أقسام الصفحة">
+        <ol>
+          <li><a href="#principles">المبدأ</a></li>
+          <li><a href="#type">الخطوط</a></li>
+          <li><a href="#space">المسافات والشبكة</a></li>
+          <li><a href="#color">الألوان</a></li>
+          <li><a href="#images">الصور</a></li>
+          <li><a href="#buttons">الأزرار والنماذج</a></li>
+          <li><a href="#motion">الحركة</a></li>
+          <li><a href="#rtl">الجوال و RTL</a></li>
+          <li><a href="#decide">قرارك</a></li>
+        </ol>
+      </nav>
+
+      <form class="controls" id="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title" class="visually-hidden">الخيارات</h2>
+        <p>جرّب الخيارات. الصفحة كلها تتغير. ولا خيار منها نهائي.</p>
+
+        <fieldset class="control">
+          <legend>اتجاه الألوان</legend>
+          <div class="seg">
+            <label><input type="radio" name="palette" value="paper" checked><span><i class="dot" style="--c:#F4F1EA;border:1px solid #1B1A17"></i>ورقي</span></label>
+            <label><input type="radio" name="palette" value="stone"><span><i class="dot" style="--c:#ECEEEE;border:1px solid #14181B"></i>رمادي</span></label>
+            <label><input type="radio" name="palette" value="night"><span><i class="dot" style="--c:#0C0D0F"></i>داكن</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="control">
+          <legend>اللون المميز</legend>
+          <div class="seg">
+            <label><input type="radio" name="accent" value="green" checked><span><i class="dot" style="--c:#4F5D2F"></i>أخضر</span></label>
+            <label><input type="radio" name="accent" value="clay"><span><i class="dot" style="--c:#A4472A"></i>طيني</span></label>
+            <label><input type="radio" name="accent" value="blue"><span><i class="dot" style="--c:#2B4C7E"></i>أزرق</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="control">
+          <legend>الخطوط</legend>
+          <div class="seg">
+            <label><input type="radio" name="type" value="plex" checked><span>Plex</span></label>
+            <label><input type="radio" name="type" value="kufi"><span>كوفي + Instrument</span></label>
+            <label><input type="radio" name="type" value="naskh"><span>نسخ + Newsreader</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="control">
+          <legend>الزوايا</legend>
+          <div class="seg">
+            <label><input type="radio" name="radius" value="none"><span>حادة 0</span></label>
+            <label><input type="radio" name="radius" value="soft" checked><span>ناعمة 8</span></label>
+            <label><input type="radio" name="radius" value="pill"><span>دائرية</span></label>
+          </div>
+        </fieldset>
+
+        <div class="control">
+          <label class="switch"><input type="checkbox" id="opt-grid"> أظهر الشبكة فوق الصفحة</label>
+          <label class="switch"><input type="checkbox" id="opt-motion"> جرّب الصفحة بدون حركة</label>
+        </div>
+      </form>
+    </aside>
+
+    <main id="main">
+      <!-- 01 -->
+      <section class="section" id="principles" aria-labelledby="h-principles">
+        <div class="hero">
+          <p class="label">مرجع نرجع له في أي موقع · مبني على 14 موقع فتحتها بنفسي</p>
+          <h1 id="h-principles">قواعد قليلة، مطبقة بدون استثناء.</h1>
+          <p class="lead">هذي الصفحة تعرض المرجع نفسه: الأرقام والقواعد ثابتة، أما الألوان والخطوط والزوايا فخيارات. القرار فيها لصاحب المشروع.</p>
+          <div class="meta">
+            <span class="label">آخر تحديث <span class="ltr">2027-01-01</span></span>
+            <span class="label">الدليل في <a href="SITES.md">SITES.md</a> و<a href="rules/01-spacing-grid.md">rules/</a></span>
+          </div>
+        </div>
+
+        <ol class="principles" aria-label="المشترك بين المواقع النظيفة">
+          <li><span class="label">01</span><h3>فكرة وحدة تقود كل شي</h3><p>كولاج، أو نقاط لون تبدل المنتج، أو زخرفة صغيرة من الهوية. عنصر واحد يتكرر بدل عشرة أفكار.</p></li>
+          <li><span class="label">02</span><h3>لون مميز واحد لشي واحد</h3><p>الباقي محايد. اللون يروح للزر الأساسي أو للحالة المهمة بس.</p></li>
+          <li><span class="label">03</span><h3>فرق كبير في الحجم، عدد قليل من الأنماط</h3><p>عنوان كبير ومتلاصق قدام نص صغير وهادي. ما في ستة أحجام متقاربة.</p></li>
+          <li><span class="label">04</span><h3>هامش واحد في كل الصفحة</h3><p>بين 20 و80 بكسل حسب الموقع، بس ثابت من الهيدر للفوتر.</p></li>
+          <li><span class="label">05</span><h3>الصورة هي الشي نفسه</h3><p>المنتج أو المكان أو الواجهة الحقيقية. ما في صور ستوك.</p></li>
+          <li><span class="label">06</span><h3>خط رفيع بدل الظل والصندوق</h3><p>الفصل بالمسافة أو بخط 1px. الحركة تكشف المحتوى مرة وحدة وتسكت.</p></li>
+        </ol>
+      </section>
+
+      <!-- 02 -->
+      <section class="section" id="type" aria-labelledby="h-type">
+        <div class="section-head">
+          <p class="label">02 · الخطوط</p>
+          <h2 id="h-type">سلم واحد، ولكل لغة ارتفاع سطرها.</h2>
+          <p>العربي بسطر أوسع وبدون تباعد حروف. الإنجليزي أضيق في العناوين. الخط الحالي: <strong id="font-now">IBM Plex Sans Arabic</strong>.</p>
+          <a class="rule-link" href="rules/02-typography.md">القاعدة كاملة مع الدليل</a>
+        </div>
+
+        <div class="specimen">
+          <div class="specimen-row stack">
+            <p class="label"><span>Display</span><span class="ltr">88 · 1.2 / 1.0</span></p>
+            <p class="sample t-display">نبني مرة وحدة</p>
+            <p class="sample t-display" lang="en" dir="ltr">Built once</p>
+          </div>
+          <div class="specimen-row stack">
+            <p class="label"><span>H1</span><span class="ltr">64 · 1.3 / 1.12</span></p>
+            <p class="sample t-h1">وضوح قبل الزينة</p>
+            <p class="sample t-h1" lang="en" dir="ltr">Clarity first</p>
+          </div>
+          <div class="specimen-row">
+            <p class="label"><span>H2</span><span class="ltr">48 · 1.3 / 1.12</span></p>
+            <p class="sample t-h2">كل رقم له سبب</p>
+            <p class="sample t-h2" lang="en" dir="ltr">Every number has a reason</p>
+          </div>
+          <div class="specimen-row">
+            <p class="label"><span>H3</span><span class="ltr">32 · 1.3 / 1.12</span></p>
+            <p class="sample t-h3">المسافة تشرح العلاقة</p>
+            <p class="sample t-h3" lang="en" dir="ltr">Space explains structure</p>
+          </div>
+          <div class="specimen-row">
+            <p class="label"><span>Body L</span><span class="ltr">20 · 1.75 / 1.5</span></p>
+            <p class="sample t-body-l">الفقرة الافتتاحية تقول الفكرة في سطرين، وتترك التفاصيل للي بعدها.</p>
+            <p class="sample t-body-l" lang="en" dir="ltr">An opening paragraph states the idea in two lines and leaves the detail to what follows.</p>
+          </div>
+          <div class="specimen-row">
+            <p class="label"><span>Body</span><span class="ltr">16 · 1.75 / 1.5</span></p>
+            <p class="sample t-body">النص الأساسي ما ينزل عن 16 بكسل، وطول السطر ما يزيد عن 68 حرف تقريبًا عشان العين ما تضيع وهي ترجع لبداية السطر الجاي.</p>
+            <p class="sample t-body" lang="en" dir="ltr">Body text never drops below 16px, and a line stays under about 68 characters so the eye finds the next line without effort.</p>
+          </div>
+          <div class="specimen-row">
+            <p class="label"><span>Small</span><span class="ltr">14 · 1.75 / 1.5</span></p>
+            <p class="sample t-small">وصف ثانوي بلون الحبر الثاني، وتباينه فوق 4.5:1.</p>
+            <p class="sample t-small" lang="en" dir="ltr">Secondary text in ink-2, above 4.5:1 contrast.</p>
+          </div>
+          <div class="specimen-row">
+            <p class="label"><span>Label</span><span class="ltr">12 · 1.5 / 1.35</span></p>
+            <p class="sample t-label">تسمية قسم</p>
+            <p class="sample t-label" lang="en" dir="ltr">Section label</p>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>جملة مخلوطة بدون كود زيادة</strong>
+          <p class="t-body">اجتماع <bdi lang="en">Product Review</bdi> يوم 12 يناير الساعة 10:30، والملف اسمه <bdi lang="en">brief-v2.pdf</bdi>.</p>
+          <p class="t-small">الخط الإنجليزي يجي أول في <code class="ltr">font-family</code>، فالمتصفح ياخذ العربي من الخط اللي بعده. والأسماء الإنجليزية داخل <code class="ltr">&lt;bdi&gt;</code>.</p>
+        </div>
+
+        <div class="do-dont">
+          <figure>
+            <p class="t-h3">الحروف متصلة</p>
+            <figcaption>تباعد حروف صفر للعربي.</figcaption>
+          </figure>
+          <figure>
+            <p class="t-h3 tracked" aria-hidden="true">الحروف متصلة</p>
+            <figcaption>غلط: تباعد 0.2em يكسر الاتصال (MDN).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="section" id="space" aria-labelledby="h-space">
+        <div class="section-head">
+          <p class="label">03 · المسافات والشبكة</p>
+          <h2 id="h-space">سلم على أساس 4، وهامش واحد.</h2>
+          <p>أي رقم برا السلم غلط. الهامش الجانبي الحالي على شاشتك: <strong><span id="margin-now" class="ltr">—</span></strong>.</p>
+          <a class="rule-link" href="rules/01-spacing-grid.md">القاعدة كاملة مع الدليل</a>
+        </div>
+
+        <div class="block">
+          <h3 class="sub">السلم</h3>
+          <ol class="scale" id="scale"></ol>
+        </div>
+
+        <div class="block">
+          <h3 class="sub">الشبكة: 12 عمود على الكمبيوتر، 4 على الجوال</h3>
+          <div class="grid-demo" aria-hidden="true">
+            <div class="cols"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <p class="t-small" style="margin-top:var(--s-3)">الفراغ بين الأعمدة <span class="ltr">clamp(16px, 1.7vw, 24px)</span>، وأقصى عرض للمحتوى 1280. فعّل «أظهر الشبكة فوق الصفحة» من الخيارات وشوف كيف كل قسم واقف عليها.</p>
+        </div>
+
+        <div class="block">
+          <h3 class="sub">القرب يعني علاقة</h3>
+          <div class="proximity">
+            <div class="prox-card prox-good">
+              <p class="label">صح: العنوان لاصق بنصه، وبعيد عن اللي قبله</p>
+              <h4>الموعد</h4><p>الخميس الساعة 4 العصر.</p>
+              <h4>المكان</h4><p>الفرع الرئيسي، الدور الثاني.</p>
+            </div>
+            <div class="prox-card prox-bad">
+              <p class="label">غلط: نفس المسافة في كل مكان</p>
+              <h4>الموعد</h4><p>الخميس الساعة 4 العصر.</p>
+              <h4>المكان</h4><p>الفرع الرئيسي، الدور الثاني.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="section" id="color" aria-labelledby="h-color">
+        <div class="section-head">
+          <p class="label">04 · الألوان</p>
+          <h2 id="h-color">محايدات تسكت، ولون واحد يتكلم.</h2>
+          <p>التباين محسوب هنا مباشرة بمعادلة WCAG، ويتغير لما تغير الاتجاه.</p>
+          <a class="rule-link" href="rules/03-color.md">القاعدة كاملة مع الدليل</a>
+        </div>
+        <div class="swatches" id="swatches"></div>
+        <div class="status-row" aria-label="الحالات">
+          <span class="status" style="--c:var(--ok)"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>ضمن المعدل</span>
+          <span class="status" style="--c:var(--warn)"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>يحتاج متابعة</span>
+          <span class="status" style="--c:var(--error)"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>أقل من المطلوب</span>
+        </div>
+        <p class="t-small" style="margin-top:var(--s-3)">الحالة دايم لون وأيقونة وكلمة.</p>
+      </section>
+
+      <!-- 05 -->
+      <section class="section" id="images" aria-labelledby="h-images">
+        <div class="section-head">
+          <p class="label">05 · الصور</p>
+          <h2 id="h-images">ثلاث نسب، وزاوية وحدة.</h2>
+          <p>المربعات تحت أماكن صور، مو صور. الصورة الحقيقية نطلبها من صاحب المشروع.</p>
+          <a class="rule-link" href="rules/04-images.md">القاعدة كاملة مع الدليل</a>
+        </div>
+        <div class="frames">
+          <figure class="frame"><div class="ph r-4x5"><span>4:5</span></div><figcaption class="label">منتج أو شخص</figcaption></figure>
+          <figure class="frame"><div class="ph r-3x2"><span>3:2</span></div><figcaption class="label">مكان أو بطاقة</figcaption></figure>
+          <figure class="frame"><div class="ph r-16x9"><span>16:9</span></div><figcaption class="label">واجهة أو فيديو</figcaption></figure>
+        </div>
+        <div class="overlay-demo">
+          <span class="stand-in label">مكان صورة</span>
+          <div class="copy">
+            <h4>نص فوق صورة</h4>
+            <p>تدرج غامق من جهة النص بس. النص الأبيض لازم يعطي 4.5:1 على أفتح بقعة تحته.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="section" id="buttons" aria-labelledby="h-buttons">
+        <div class="section-head">
+          <p class="label">06 · الأزرار والنماذج</p>
+          <h2 id="h-buttons">زر أساسي واحد، وكل الحالات مرسومة.</h2>
+          <p>الارتفاعات 32 و40 و48. الحقل بنفس ارتفاع الزر، وعنوانه فوقه دايم.</p>
+          <a class="rule-link" href="rules/06-buttons-forms.md">القاعدة كاملة مع الدليل</a>
+        </div>
+
+        <div class="block">
+          <h3 class="sub">الأحجام</h3>
+          <div class="sizes">
+            <div class="size-item"><button class="btn btn-primary btn-sm" type="button">تأكيد</button><span class="label ltr">32</span></div>
+            <div class="size-item"><button class="btn btn-primary" type="button">تأكيد الطلب</button><span class="label ltr">40</span></div>
+            <div class="size-item"><button class="btn btn-primary btn-lg" type="button">تأكيد الطلب</button><span class="label ltr">48</span></div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3 class="sub">الحالات</h3>
+          <div class="btn-table-wrap">
+            <table class="btn-table">
+              <caption class="visually-hidden">حالات الأزرار الثلاثة</caption>
+              <thead>
+                <tr><th scope="col">الدرجة</th><th scope="col">عادي</th><th scope="col">تمرير</th><th scope="col">ضغط</th><th scope="col">تركيز</th><th scope="col">معطّل</th><th scope="col">تحميل</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">أساسي</th>
+                  <td><button class="btn btn-primary" type="button">احجز</button></td>
+                  <td><button class="btn btn-primary is-hover" type="button" tabindex="-1">احجز</button></td>
+                  <td><button class="btn btn-primary is-active" type="button" tabindex="-1">احجز</button></td>
+                  <td><button class="btn btn-primary is-focus" type="button" tabindex="-1">احجز</button></td>
+                  <td><button class="btn btn-primary" type="button" disabled>احجز</button></td>
+                  <td><button class="btn btn-primary" type="button" aria-busy="true" tabindex="-1"><span class="spinner" aria-hidden="true"></span>جاري</button></td>
+                </tr>
+                <tr>
+                  <th scope="row">ثانوي</th>
+                  <td><button class="btn btn-secondary" type="button">التفاصيل</button></td>
+                  <td><button class="btn btn-secondary is-hover" type="button" tabindex="-1">التفاصيل</button></td>
+                  <td><button class="btn btn-secondary is-active" type="button" tabindex="-1">التفاصيل</button></td>
+                  <td><button class="btn btn-secondary is-focus" type="button" tabindex="-1">التفاصيل</button></td>
+                  <td><button class="btn btn-secondary" type="button" disabled>التفاصيل</button></td>
+                  <td><button class="btn btn-secondary" type="button" aria-busy="true" tabindex="-1"><span class="spinner" aria-hidden="true"></span>جاري</button></td>
+                </tr>
+                <tr>
+                  <th scope="row">نصي</th>
+                  <td><a class="btn btn-text" href="#buttons">كل الخطط <svg class="icon icon-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                  <td><span class="btn btn-text is-hover">كل الخطط <svg class="icon icon-dir" aria-hidden="true"><use href="#i-arrow"/></svg></span></td>
+                  <td><span class="btn btn-text is-active">كل الخطط <svg class="icon icon-dir" aria-hidden="true"><use href="#i-arrow"/></svg></span></td>
+                  <td><span class="btn btn-text is-focus">كل الخطط <svg class="icon icon-dir" aria-hidden="true"><use href="#i-arrow"/></svg></span></td>
+                  <td><span class="btn btn-text" aria-disabled="true" style="color:var(--ink-3)">كل الخطط</span></td>
+                  <td><span class="label">لا ينطبق</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block cols-2">
+          <form class="form" id="demo-form" novalidate>
+            <div class="field">
+              <label for="f-name">الاسم</label>
+              <input class="input" id="f-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">البريد الإلكتروني</label>
+              <input class="input ltr" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required aria-describedby="f-email-hint f-email-error">
+              <p class="hint" id="f-email-hint">نرسل لك التأكيد عليه.</p>
+              <p class="error" id="f-email-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>اكتب البريد كامل، مثل name@example.com</span></p>
+            </div>
+            <div class="field">
+              <label for="f-time">الوقت المناسب</label>
+              <select class="select" id="f-time" name="time">
+                <option>الصبح</option>
+                <option>العصر</option>
+                <option>المسا</option>
+              </select>
+            </div>
+            <label class="check"><input type="checkbox" name="agree" required> أوافق إنكم تتواصلون معي بخصوص هذا الطلب بس.</label>
+            <div class="form-actions">
+              <button class="btn btn-primary btn-lg" type="submit">أرسل الطلب</button>
+              <p class="form-status" id="form-status" role="status"></p>
+            </div>
+          </form>
+          <div>
+            <h3 class="sub">ليش كذا</h3>
+            <ul class="principles" style="margin-top:0;grid-template-columns:1fr">
+              <li><h3>العنوان فوق الحقل</h3><p>النص الباهت داخل الحقل مثال بس ويختفي أول ما تكتب (WCAG 3.3.2).</p></li>
+              <li><h3>الخطأ بعد الخروج من الحقل</h3><p>جرّب: اكتب بريد ناقص واطلع من الحقل. الرسالة تقول كيف ينصلح، مو بس «غلط».</p></li>
+              <li><h3>حد الحقل 3:1</h3><p>لون الحد محسوب عشان يبان (WCAG 1.4.11). الخط الرفيع الباهت للزينة بس.</p></li>
+              <li><h3>نوع الحقل صحيح</h3><p><code class="ltr">type="email"</code> و<code class="ltr">autocomplete</code> يفتحون الكيبورد والاقتراح المناسب في الجوال.</p></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section class="section" id="motion" aria-labelledby="h-motion">
+        <div class="section-head">
+          <p class="label">07 · الحركة</p>
+          <h2 id="h-motion">تتحرك لما تشرح، وتسكت بعدها.</h2>
+          <p class="rm-state">
+            <span>إعداد جهازك: <strong id="rm-system">—</strong></span>
+            <span>الصفحة الحين: <strong id="rm-page">—</strong></span>
+          </p>
+          <a class="rule-link" href="rules/05-motion.md">القاعدة كاملة مع الدليل</a>
+        </div>
+
+        <div class="motion-grid">
+          <div class="demo">
+            <div class="demo-head"><h4>ظهور مرة وحدة</h4><span class="label ltr">520ms · 50ms</span></div>
+            <ul class="reveal-items is-in" id="reveal-demo" aria-hidden="true">
+              <li style="--i:0"></li><li style="--i:1"></li><li style="--i:2"></li>
+            </ul>
+            <button class="btn btn-secondary btn-sm" type="button" id="replay">أعد العرض</button>
+          </div>
+
+          <div class="demo">
+            <div class="demo-head"><h4>فتح وسكر</h4><span class="label ltr">240ms</span></div>
+            <div>
+              <button class="disclosure-btn" type="button" aria-expanded="false" aria-controls="disc-1" id="disc-btn">
+                <span>وش يصير لو ألغيت الحجز؟</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+              <div class="disclosure-panel" id="disc-1" role="region" aria-labelledby="disc-btn">
+                <div><p>يرجع لك المبلغ كامل لو ألغيت قبل الموعد بيوم. الحركة هنا توضح من وين طلع النص، وتخلص قبل ما تبدأ تقرا.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <div class="demo-head"><h4>ضغطة</h4><span class="label ltr">140ms · scale 0.98</span></div>
+            <p class="t-small">الزر ينضغط شوي ويرجع. تعرف إن ضغطتك وصلت.</p>
+            <div><button class="btn btn-primary" type="button">اضغط</button></div>
+          </div>
+
+          <div class="demo">
+            <div class="demo-head"><h4>تنبيه مؤقت</h4><span class="label ltr">240ms · 4s</span></div>
+            <p class="t-small">يطلع 16 بكسل من تحت ويختفي بعد 4 ثواني، يعني أقل من 5 ثواني (WCAG 2.2.2).</p>
+            <div><button class="btn btn-secondary" type="button" id="toast-btn">احفظ المسودة</button></div>
+          </div>
+        </div>
+
+        <table class="motion-table">
+          <caption class="visually-hidden">مدد الحركة</caption>
+          <thead><tr><th scope="col">النوع</th><th scope="col">المدة</th><th scope="col">المنحنى</th></tr></thead>
+          <tbody>
+            <tr><td>ضغطة وتمرير</td><td class="ltr">140ms</td><td class="ltr mono">cubic-bezier(0.2, 0, 0, 1)</td></tr>
+            <tr><td>فتح وسكر</td><td class="ltr">240ms</td><td class="ltr mono">cubic-bezier(0.4, 0, 0.2, 1)</td></tr>
+            <tr><td>ظهور المحتوى</td><td class="ltr">520ms</td><td class="ltr mono">cubic-bezier(0.2, 0, 0, 1)</td></tr>
+            <tr><td>مع تقليل الحركة</td><td class="ltr">0ms</td><td>التغيير يصير مباشرة</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 08 -->
+      <section class="section" id="rtl" aria-labelledby="h-rtl">
+        <div class="section-head">
+          <p class="label">08 · الجوال و RTL</p>
+          <h2 id="h-rtl">نفس المكون، ينعكس لحاله.</h2>
+          <p>الاثنين تحت نفس الكود بالضبط. الفرق الوحيد <code class="ltr">dir</code>. هذا اللي تسويه الخصائص المنطقية.</p>
+          <a class="rule-link" href="rules/07-mobile-rtl.md">القاعدة كاملة مع الدليل</a>
+        </div>
+
+        <div class="phones">
+          <div class="phone" dir="rtl" lang="ar">
+            <p class="phone-cap label">dir="rtl"</p>
+            <div class="phone-top">
+              <span class="logo">الشعار</span>
+              <a class="btn btn-primary btn-sm" href="#rtl">احجز</a>
+              <button class="icon-btn" type="button" aria-label="القائمة"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+            </div>
+            <div class="phone-body">
+              <h4>مواعيد هذا الأسبوع</h4>
+              <ul class="phone-list">
+                <li><span>الأحد</span><span class="label ltr">3</span><svg class="icon icon-dir" aria-hidden="true"><use href="#i-chevron"/></svg></li>
+                <li><span>الاثنين</span><span class="label ltr">5</span><svg class="icon icon-dir" aria-hidden="true"><use href="#i-chevron"/></svg></li>
+              </ul>
+              <a class="btn btn-secondary" href="#rtl">التالي <svg class="icon icon-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <div class="phone" dir="ltr" lang="en">
+            <p class="phone-cap label">dir="ltr"</p>
+            <div class="phone-top">
+              <span class="logo">Logo</span>
+              <a class="btn btn-primary btn-sm" href="#rtl">Book</a>
+              <button class="icon-btn" type="button" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+            </div>
+            <div class="phone-body">
+              <h4>This week</h4>
+              <ul class="phone-list">
+                <li><span>Sunday</span><span class="label">3</span><svg class="icon icon-dir" aria-hidden="true"><use href="#i-chevron"/></svg></li>
+                <li><span>Monday</span><span class="label">5</span><svg class="icon icon-dir" aria-hidden="true"><use href="#i-chevron"/></svg></li>
+              </ul>
+              <a class="btn btn-secondary" href="#rtl">Next <svg class="icon icon-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mirror-list">
+          <div>
+            <h3 class="sub" style="margin:0">ينعكس</h3>
+            <ul>
+              <li><svg class="icon icon-dir" aria-hidden="true"><use href="#i-arrow"/></svg>سهم التالي</li>
+              <li><svg class="icon icon-dir" aria-hidden="true"><use href="#i-back"/></svg>سهم الرجوع</li>
+              <li><svg class="icon icon-dir" aria-hidden="true"><use href="#i-chevron"/></svg>علامة الدخول لصفحة</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub" style="margin:0">ما ينعكس</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>زر التشغيل</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>علامة الصح</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>الساعة، والشعارات</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section class="section" id="decide" aria-labelledby="h-decide">
+        <div class="section-head">
+          <p class="label">09 · قرارك</p>
+          <h2 id="h-decide">هذي القرارات لك، مو لي.</h2>
+          <p>اللي اخترته في الخيارات يطلع هنا. انسخه وحطه في المشروع، أو غيّره.</p>
+        </div>
+        <ol class="decisions">
+          <li><strong>اتجاه الألوان</strong><span class="t-small">ورقي، رمادي، أو داكن. أو قيم جديدة بنفس الأدوار.</span><span class="now" id="now-palette">—</span></li>
+          <li><strong>اللون المميز</strong><span class="t-small">لون واحد. يتحدد من هوية المشروع.</span><span class="now" id="now-accent">—</span></li>
+          <li><strong>الخطوط</strong><span class="t-small">واحد من الثلاثة أو خط الهوية لو موجود.</span><span class="now" id="now-type">—</span></li>
+          <li><strong>الزوايا</strong><span class="t-small">حادة، ناعمة، أو دائرية. نفس القيمة لكل شي.</span><span class="now" id="now-radius">—</span></li>
+          <li><strong>الأرقام</strong><span class="t-small">123 أو ١٢٣ في الموقع كله.</span><span class="now">123</span></li>
+          <li><strong>الفكرة الوحدة</strong><span class="t-small">العنصر اللي يميز المشروع. يجي من فهم النشاط، مو من هذا المرجع.</span><span class="now">—</span></li>
+        </ol>
+        <div class="code">
+          <code id="config-code">&lt;html lang="ar" dir="rtl" data-palette="paper" data-accent="green" data-type="plex" data-radius="soft"&gt;</code>
+          <button class="btn btn-secondary btn-sm" type="button" id="copy-btn">انسخ</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a href="README.md">README</a>
+        <a href="SITES.md">المواقع</a>
+        <a href="rules/01-spacing-grid.md">القواعد</a>
+        <a href="tokens.css">tokens.css</a>
+        <span>كل النصوص والقيم هنا مكتوبة لهذا المرجع. ما في صورة أو نص منسوخ من المواقع.</span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>انحفظت المسودة</span>
+</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+
+  const names = {
+    palette: { paper: 'ورقي', stone: 'رمادي', night: 'داكن' },
+    accent: { green: 'أخضر', clay: 'طيني', blue: 'أزرق' },
+    type: { plex: 'IBM Plex Sans Arabic', kufi: 'Noto Kufi Arabic + Instrument Sans', naskh: 'Noto Naskh Arabic + Newsreader' },
+    radius: { none: 'حادة 0', soft: 'ناعمة 8', pill: 'دائرية' }
+  };
+  const keys = Object.keys(names);
+  const form = document.getElementById('controls');
+
+  /* ---- قراءة الخيارات من الرابط ---- */
+  let params;
+  try { params = new URLSearchParams(location.search); } catch (e) { params = new URLSearchParams(); }
+  keys.forEach((k) => {
+    const v = params.get(k);
+    if (v && names[k][v]) {
+      root.dataset[k] = v;
+      const input = form.querySelector(`input[name="${k}"][value="${v}"]`);
+      if (input) input.checked = true;
+    }
+  });
+
+  /* ---- التباين بمعادلة WCAG ---- */
+  const hexToRgb = (hex) => {
+    const h = hex.trim().replace('#', '');
+    if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  };
+  const lum = (rgb) => {
+    const c = rgb.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => {
+    const la = lum(a), lb = lum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+  const token = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+
+  const swatchSpec = [
+    { v: '--bg', n: 'الخلفية', role: 'base' },
+    { v: '--surface', n: 'السطح', role: 'base' },
+    { v: '--sunken', n: 'السطح الغائر', role: 'base' },
+    { v: '--ink', n: 'الحبر', role: 'text' },
+    { v: '--ink-2', n: 'الحبر الثاني', role: 'text' },
+    { v: '--ink-3', n: 'الحبر الثالث', role: 'decor' },
+    { v: '--line', n: 'الخط الرفيع', role: 'decor' },
+    { v: '--field-border', n: 'حد الحقل', role: 'ui' },
+    { v: '--accent', n: 'اللون المميز', role: 'accent' }
+  ];
+  const swatches = document.getElementById('swatches');
+  const renderSwatches = () => {
+    const bg = hexToRgb(token('--bg'));
+    swatches.innerHTML = '';
+    swatchSpec.forEach((s) => {
+      const hex = token(s.v).toUpperCase();
+      const rgb = hexToRgb(hex);
+      let rLabel = '—', verdict = '', state = 'decor';
+      if (rgb && bg && s.role !== 'base') {
+        if (s.role === 'accent') {
+          const onA = hexToRgb(token('--on-accent'));
+          const r = ratio(rgb, onA);
+          rLabel = r.toFixed(2) + ':1';
+          state = r >= 4.5 ? 'pass' : 'fail';
+          verdict = (state === 'pass' ? 'ينفع' : 'ما ينفع') + ' للنص فوقه';
+        } else {
+          const r = ratio(rgb, bg);
+          rLabel = r.toFixed(2) + ':1';
+          if (s.role === 'text') { state = r >= 4.5 ? 'pass' : 'fail'; verdict = state === 'pass' ? 'ينفع للنص' : 'ما ينفع للنص'; }
+          else if (s.role === 'ui') { state = r >= 3 ? 'pass' : 'fail'; verdict = state === 'pass' ? 'ينفع حد لعنصر' : 'ضعيف'; }
+          else { state = 'decor'; verdict = 'زينة ومعطّل بس'; }
+        }
+      }
+      const el = document.createElement('div');
+      el.className = 'swatch';
+      el.innerHTML = `
+        <div class="chip-color" style="--c:var(${s.v})"></div>
+        <p class="swatch-name">${s.n}</p>
+        <dl>
+          <dt>المتغير</dt><dd dir="ltr">${s.v}</dd>
+          <dt>القيمة</dt><dd dir="ltr">${hex}</dd>
+          ${s.role === 'base' ? '' : `<dt>${s.role === 'accent' ? 'مع نصه' : 'على الخلفية'}</dt><dd dir="ltr">${rLabel}</dd>`}
+        </dl>
+        ${verdict ? `<span class="verdict label" data-state="${state}">${verdict}</span>` : ''}`;
+      swatches.appendChild(el);
+    });
+  };
+
+  /* ---- سلم المسافات ---- */
+  const scale = document.getElementById('scale');
+  for (let i = 1; i <= 10; i++) {
+    const v = token(`--s-${i}`);
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="label" dir="ltr">--s-${i}</span><span class="label" dir="ltr">${v}</span><span class="bar" style="--w:${v}"></span>`;
+    scale.appendChild(li);
+  }
+
+  /* ---- الهامش الحالي ---- */
+  const marginNow = document.getElementById('margin-now');
+  const page = document.querySelector('.page');
+  const updateMargin = () => {
+    marginNow.textContent = Math.round(parseFloat(getComputedStyle(page).paddingInlineStart)) + 'px';
+  };
+
+  /* ---- ملخص القرار ---- */
+  const renderDecision = () => {
+    keys.forEach((k) => {
+      const el = document.getElementById('now-' + k);
+      if (el) el.textContent = names[k][root.dataset[k]];
+    });
+    document.getElementById('font-now').textContent = names.type[root.dataset.type];
+    document.getElementById('config-code').textContent =
+      `<html lang="ar" dir="rtl" data-palette="${root.dataset.palette}" data-accent="${root.dataset.accent}" data-type="${root.dataset.type}" data-radius="${root.dataset.radius}">`;
+  };
+
+  const applyAll = () => { renderSwatches(); renderDecision(); };
+
+  form.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.name && keys.includes(t.name)) {
+      root.dataset[t.name] = t.value;
+      try {
+        const q = new URLSearchParams();
+        keys.forEach((k) => q.set(k, root.dataset[k]));
+        history.replaceState(null, '', '?' + q.toString() + location.hash);
+      } catch (err) { /* ملف محلي: نتجاهل */ }
+      applyAll();
+    }
+  });
+
+  /* ---- الشبكة ---- */
+  const overlay = document.getElementById('grid-overlay');
+  document.getElementById('opt-grid').addEventListener('change', (e) => { overlay.hidden = !e.target.checked; });
+
+  /* ---- الحركة ---- */
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = () => mq.matches || root.dataset.motion === 'reduce';
+  const rmSystem = document.getElementById('rm-system');
+  const rmPage = document.getElementById('rm-page');
+  const renderMotionState = () => {
+    rmSystem.textContent = mq.matches ? 'تقليل الحركة شغال' : 'بدون تفضيل';
+    rmPage.textContent = reduced() ? 'بدون حركة' : 'بحركة';
+  };
+  const optMotion = document.getElementById('opt-motion');
+  optMotion.addEventListener('change', () => {
+    if (optMotion.checked) root.dataset.motion = 'reduce'; else delete root.dataset.motion;
+    renderMotionState();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', renderMotionState);
+
+  const replay = document.getElementById('replay');
+  const revealDemo = document.getElementById('reveal-demo');
+  replay.addEventListener('click', () => {
+    revealDemo.classList.remove('is-in');
+    revealDemo.classList.add('is-pending');
+    void revealDemo.offsetWidth;
+    requestAnimationFrame(() => { revealDemo.classList.remove('is-pending'); revealDemo.classList.add('is-in'); });
+  });
+
+  const discBtn = document.getElementById('disc-btn');
+  const discPanel = document.getElementById('disc-1');
+  discBtn.addEventListener('click', () => {
+    const open = discBtn.getAttribute('aria-expanded') === 'true';
+    discBtn.setAttribute('aria-expanded', String(!open));
+    discPanel.classList.toggle('is-open', !open);
+  });
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  document.getElementById('toast-btn').addEventListener('click', () => {
+    clearTimeout(toastTimer);
+    toast.classList.add('is-shown');
+    toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 4000);
+  });
+
+  /* ظهور الأقسام أول مرة فقط */
+  const sections = [...document.querySelectorAll('.section')].slice(1);
+  if ('IntersectionObserver' in window && !reduced()) {
+    sections.forEach((s) => s.classList.add('is-pending'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.remove('is-pending');
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    sections.forEach((s) => io.observe(s));
+  }
+
+  /* الفهرس: القسم الحالي */
+  const tocLinks = [...document.querySelectorAll('.toc a')];
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          tocLinks.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + en.target.id)));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.section').forEach((s) => spy.observe(s));
+  }
+
+  /* ---- النموذج ---- */
+  const email = document.getElementById('f-email');
+  const emailErr = document.getElementById('f-email-error');
+  const checkEmail = () => {
+    const bad = email.value.trim() !== '' && !email.checkValidity();
+    email.setAttribute('aria-invalid', String(bad));
+    emailErr.hidden = !bad;
+    return !bad;
+  };
+  email.addEventListener('blur', checkEmail);
+  email.addEventListener('input', () => { if (email.getAttribute('aria-invalid') === 'true') checkEmail(); });
+  const demoForm = document.getElementById('demo-form');
+  const status = document.getElementById('form-status');
+  demoForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const okEmail = checkEmail() && email.value.trim() !== '';
+    if (!okEmail) {
+      email.setAttribute('aria-invalid', 'true');
+      emailErr.hidden = false;
+      email.focus();
+      status.textContent = '';
+      return;
+    }
+    status.textContent = 'هذا عرض بس. ما انرسل شي.';
+  });
+
+  /* ---- النسخ ---- */
+  const copyBtn = document.getElementById('copy-btn');
+  copyBtn.addEventListener('click', async () => {
+    const text = document.getElementById('config-code').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = 'انتسخ';
+    } catch (err) {
+      copyBtn.textContent = 'حدده وانسخه';
+    }
+    setTimeout(() => { copyBtn.textContent = 'انسخ'; }, 2000);
+  });
+
+  applyAll();
+  updateMargin();
+  renderMotionState();
+  window.addEventListener('resize', updateMargin, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateMargin);
+})();
+</script>
+</body>
+</html>
