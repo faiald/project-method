@@ -314,6 +314,38 @@ button { font: inherit; color: inherit; }
 .config { display: grid; gap: var(--s-2); justify-items: start; padding: var(--s-4); background: var(--sunken); border-radius: var(--r-control); }
 .config code { font-family: var(--font-mono), monospace; font-size: 12px; direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; }
 
+/* ===== شكّل قطعتك ===== */
+.maker { display: grid; gap: var(--s-6); }
+@media (min-width: 960px) { .maker { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; } }
+.maker-stage { position: relative; border-radius: var(--r-media); background: var(--sunken); overflow: hidden; }
+[data-palette="night"] .maker-stage { background: var(--surface); }
+.maker-stage svg { display: block; width: 100%; height: auto; max-height: min(70vh, 620px); margin-inline: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.maker-hint { position: absolute; inset-block-start: var(--s-4); inset-inline-start: var(--s-4); font-size: var(--fs-small); color: var(--ink-2); pointer-events: none; }
+.mk-body { transition: fill var(--dur-ui) var(--ease-in-out); }
+.mk-lines path { fill: none; stroke: #000; stroke-opacity: .05; stroke-width: 1; }
+.mk-guide { stroke: var(--ink-2); stroke-opacity: .35; stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+.mk-h { cursor: grab; touch-action: none; outline: none; }
+.mk-h:active { cursor: grabbing; }
+.mk-h .hit { fill: transparent; }
+.mk-h .dot { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; transition: r var(--dur-micro) var(--ease-out); }
+.mk-h:hover .dot, .mk-h.is-drag .dot { r: 11; }
+.mk-h:focus-visible .ring { stroke: var(--ink); stroke-width: 2; fill: none; }
+.mk-h .ring { fill: none; stroke: transparent; }
+.mk-wheel { fill: color-mix(in srgb, var(--ink) 12%, transparent); }
+.mk-spin { fill: var(--ink-2); opacity: 0; }
+.is-spinning .mk-spin { opacity: 1; }
+.maker-panel { display: grid; gap: var(--s-5); }
+.maker-panel h3 { font-size: var(--fs-small); color: var(--ink-2); font-weight: 500; margin-bottom: var(--s-2); }
+.shapes { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: var(--hairline) solid var(--line); }
+.readout div { padding: var(--s-3) 0; border-bottom: var(--hairline) solid var(--line); display: grid; gap: 2px; }
+.readout div:nth-child(odd) { padding-inline-end: var(--s-4); }
+.readout div:nth-child(even) { padding-inline-start: var(--s-4); border-inline-start: var(--hairline) solid var(--line); }
+.readout dt { font-size: var(--fs-small); color: var(--ink-2); }
+.readout dd { font-size: var(--fs-h5); font-weight: var(--fw-strong); margin: 0; }
+.maker-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+.maker-note { font-size: var(--fs-small); color: var(--ink-2); }
+
 /* ===== التنبيه ===== */
 .toast {
   position: fixed; z-index: 40; inset-block-end: var(--s-5); inset-inline-start: var(--page-margin);
@@ -392,6 +424,7 @@ button { font: inherit; color: inherit; }
     </a>
     <nav class="nav" aria-label="الرئيسية">
       <a href="#shop" aria-current="page">المتجر</a>
+      <a href="#shape">شكّل قطعتك</a>
       <a href="#story">الاستوديو</a>
       <a href="#workshop">الورش</a>
       <a href="#faq">الأسئلة</a>
@@ -404,6 +437,7 @@ button { font: inherit; color: inherit; }
   <nav class="mobile-nav" id="mobile-nav" aria-label="القائمة" hidden>
     <ul class="wrap">
       <li><a href="#shop">المتجر <svg class="i i-dir" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+      <li><a href="#shape">شكّل قطعتك <svg class="i i-dir" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
       <li><a href="#story">الاستوديو <svg class="i i-dir" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
       <li><a href="#workshop">الورش <svg class="i i-dir" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
       <li><a href="#faq">الأسئلة <svg class="i i-dir" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
@@ -466,6 +500,72 @@ button { font: inherit; color: inherit; }
         </div>
       </div>
       <ul class="products" id="products" data-spec="gap --gutter · ratio 4:5"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="shape" aria-labelledby="shape-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2 id="shape-title" class="h2">شكّل قطعتك</h2>
+          <p>اسحب النقاط على القطعة مثل ما يسحب الخزّاف الطين على الدولاب. نسويها لك بنفس المقاس وبالطلاء اللي تختاره.</p>
+        </div>
+      </div>
+      <div class="maker">
+        <div class="maker-stage reveal" data-spec="signature interaction · 4 × role=slider">
+          <p class="maker-hint" aria-hidden="true">اسحب النقاط</p>
+          <svg id="mk-svg" viewBox="0 44 400 422" aria-labelledby="mk-desc">
+            <title id="mk-desc">قطعتك</title>
+            <defs>
+              <linearGradient id="mk-shade" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#000" stop-opacity=".30"/>
+                <stop offset=".22" stop-color="#fff" stop-opacity=".22"/>
+                <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".8" stop-color="#000" stop-opacity=".12"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".34"/>
+              </linearGradient>
+              <clipPath id="mk-clip"><path id="mk-clip-path"/></clipPath>
+            </defs>
+            <ellipse class="mk-wheel" cx="200" cy="432" rx="150" ry="16"/>
+            <circle class="mk-spin" id="mk-spin" r="3" cx="200" cy="448"/>
+            <path class="mk-body" id="mk-body"/>
+            <g clip-path="url(#mk-clip)">
+              <g class="mk-lines" id="mk-lines"></g>
+              <rect x="0" y="0" width="400" height="470" fill="url(#mk-shade)"/>
+            </g>
+            <ellipse id="mk-mouth" fill="#000" fill-opacity=".28"/>
+            <line class="mk-guide" id="mk-guide" x1="200" x2="200" y1="40" y2="430"/>
+            <g id="mk-handles"></g>
+          </svg>
+        </div>
+        <div class="maker-panel reveal" style="--i:1">
+          <div>
+            <h3 id="mk-shape-label">ابدأ من شكل</h3>
+            <div class="shapes" role="group" aria-labelledby="mk-shape-label">
+              <button class="chip" type="button" data-shape="jar" aria-pressed="true">جرة</button>
+              <button class="chip" type="button" data-shape="vase" aria-pressed="false">مزهرية</button>
+              <button class="chip" type="button" data-shape="cup" aria-pressed="false">كوب</button>
+            </div>
+          </div>
+          <fieldset class="glazes">
+            <legend><h3>الطلاء</h3></legend>
+            <label><input type="radio" name="mglaze" value="sand" checked><span style="--g:#D9C6AA">رملي</span></label>
+            <label><input type="radio" name="mglaze" value="milk"><span style="--g:#E9E4DA">حليبي</span></label>
+            <label><input type="radio" name="mglaze" value="char"><span style="--g:#2F2B28">فحمي</span></label>
+          </fieldset>
+          <dl class="readout" aria-live="polite">
+            <div><dt>الارتفاع</dt><dd class="num" id="mk-h">26 سم</dd></div>
+            <div><dt>أعرض نقطة</dt><dd class="num" id="mk-w">22 سم</dd></div>
+            <div><dt>فتحة الفم</dt><dd class="num" id="mk-m">10 سم</dd></div>
+            <div><dt>السعة تقريبًا</dt><dd class="num" id="mk-v">4.5 لتر</dd></div>
+          </dl>
+          <div class="maker-foot">
+            <button class="btn btn-primary btn-lg" type="button" id="mk-order">اطلبها بـ <span class="num" id="mk-price">0</span> ريال</button>
+            <button class="btn btn-text" type="button" id="mk-reset">رجّع الشكل</button>
+          </div>
+          <p class="maker-note">السعر تقريبي لهذا العرض. القطعة المفصّلة تجهز في 4 أسابيع. بالكيبورد: روح للنقطة بـ Tab وحرّكها بالأسهم.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -732,6 +832,146 @@ button { font: inherit; color: inherit; }
     $('cart-link').setAttribute('aria-label', `السلة، فيها ${cart} قطع`);
     toast(`انضاف ${p.name} للسلة. هذا عرض بس.`);
   });
+
+  /* ---------- شكّل قطعتك: التفاعل المميز ---------- */
+  {
+    const svg = $('mk-svg'), NS = 'http://www.w3.org/2000/svg';
+    const CX = 200, BASE = 430, K = 10; // 10 وحدات = 1 سم
+    const shapes = {
+      jar:  { h: 26, rim: 5,   neck: 5.5, belly: 11 },
+      vase: { h: 32, rim: 2.5, neck: 2,   belly: 8 },
+      cup:  { h: 12, rim: 4.5, neck: 4.4, belly: 4.2 }
+    };
+    const lim = { h: [10, 34], rim: [2, 9], neck: [1.5, 9], belly: [3.5, 13] };
+    const mColors = { sand: '#D9C6AA', milk: '#E9E4DA', char: '#3A3532' };
+    const mNames = { sand: 'رملي', milk: 'حليبي', char: 'فحمي' };
+    let st = { ...shapes.jar }, glaze = 'sand', shapeName = 'jar';
+    const clamp = (v, [a, b]) => Math.min(b, Math.max(a, v));
+    const pts = () => {
+      const foot = Math.max(2, st.belly * 0.62);
+      return [[foot, 0], [st.belly, st.h * 0.38], [st.neck, st.h * 0.78], [st.rim, st.h]];
+    };
+    // منحنى ناعم يمر بالنقاط (Catmull-Rom إلى Bezier) بوحدات سم
+    const segs = () => {
+      const p = pts(), out = [];
+      const P = (i) => p[Math.max(0, Math.min(p.length - 1, i))];
+      for (let i = 0; i < p.length - 1; i++) {
+        const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+        out.push([p1, [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6], p2]);
+      }
+      return out;
+    };
+    const X = (r, side = 1) => CX + side * r * K, Y = (y) => BASE - y * K;
+    const bez = (s, t) => [0, 1].map((k) => (1 - t) ** 3 * s[0][k] + 3 * (1 - t) ** 2 * t * s[1][k] + 3 * (1 - t) * t * t * s[2][k] + t ** 3 * s[3][k]);
+    const sample = () => segs().flatMap((s) => Array.from({ length: 24 }, (_, i) => bez(s, i / 24))).concat([pts()[3]]);
+    const pathD = () => {
+      const S = segs();
+      let d = `M ${X(S[0][0][0], -1)} ${Y(0)} L ${X(S[0][0][0])} ${Y(0)}`;
+      S.forEach((s) => { d += ` C ${X(s[1][0])} ${Y(s[1][1])} ${X(s[2][0])} ${Y(s[2][1])} ${X(s[3][0])} ${Y(s[3][1])}`; });
+      d += ` L ${X(st.rim, -1)} ${Y(st.h)}`;
+      [...S].reverse().forEach((s) => { d += ` C ${X(s[2][0], -1)} ${Y(s[2][1])} ${X(s[1][0], -1)} ${Y(s[1][1])} ${X(s[0][0], -1)} ${Y(s[0][1])}`; });
+      return d + ' Z';
+    };
+    const handles = [
+      { k: 'h',     label: 'ارتفاع القطعة', axis: 'y', pos: () => [CX, Y(st.h) - 30] },
+      { k: 'rim',   label: 'عرض فتحة الفم', axis: 'x', pos: () => [X(st.rim), Y(st.h)] },
+      { k: 'neck',  label: 'عرض الرقبة',    axis: 'x', pos: () => [X(st.neck), Y(st.h * 0.78)] },
+      { k: 'belly', label: 'عرض البطن',     axis: 'x', pos: () => [X(st.belly), Y(st.h * 0.38)] }
+    ];
+    const hg = $('mk-handles');
+    handles.forEach((h) => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'mk-h'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'slider');
+      g.setAttribute('aria-label', h.label); g.setAttribute('aria-orientation', h.axis === 'y' ? 'vertical' : 'horizontal');
+      g.setAttribute('aria-valuemin', lim[h.k][0] * (h.k === 'h' ? 1 : 2)); g.setAttribute('aria-valuemax', lim[h.k][1] * (h.k === 'h' ? 1 : 2));
+      g.innerHTML = '<circle class="hit" r="28"/><circle class="ring" r="14"/><circle class="dot" r="9"/>';
+      h.el = g; hg.appendChild(g);
+    });
+    const fmt = (n) => (Math.round(n * 2) / 2).toString();
+    const render = () => {
+      const d = pathD();
+      $('mk-body').setAttribute('d', d); $('mk-clip-path').setAttribute('d', d);
+      $('mk-body').style.fill = mColors[glaze];
+      const m = $('mk-mouth');
+      m.setAttribute('cx', CX); m.setAttribute('cy', Y(st.h)); m.setAttribute('rx', st.rim * K); m.setAttribute('ry', Math.max(3, st.rim * K * 0.2));
+      // خطوط الدولاب: أثر الأصابع على الطين
+      let lines = '';
+      for (let y = BASE - 12; y > Y(st.h) + 6; y -= 13) lines += `<path d="M ${CX - 140} ${y} Q ${CX} ${y + 5} ${CX + 140} ${y}"/>`;
+      $('mk-lines').innerHTML = lines;
+      $('mk-guide').setAttribute('y1', Y(st.h) - 30); $('mk-guide').setAttribute('y2', Y(st.h));
+      handles.forEach((h) => {
+        const [x, y] = h.pos();
+        h.el.setAttribute('transform', `translate(${x} ${y})`);
+        const v = h.k === 'h' ? st.h : st[h.k] * 2;
+        h.el.setAttribute('aria-valuenow', fmt(v));
+        h.el.setAttribute('aria-valuetext', `${fmt(v)} سم`);
+      });
+      const samp = sample();
+      let vol = 0, wmax = 0;
+      for (let i = 1; i < samp.length; i++) {
+        const [r0, y0] = samp[i - 1], [r1, y1] = samp[i];
+        vol += Math.PI * ((r0 * r0 + r1 * r1) / 2) * Math.abs(y1 - y0);
+        wmax = Math.max(wmax, r1);
+      }
+      const inner = vol * 0.78; // ناخذ سماكة الجدار في الحسبان تقريبًا
+      const price = Math.round((140 + Math.sqrt(vol) * 4) / 5) * 5;
+      $('mk-h').textContent = `${fmt(st.h)} سم`;
+      $('mk-w').textContent = `${fmt(wmax * 2)} سم`;
+      $('mk-m').textContent = `${fmt(st.rim * 2)} سم`;
+      $('mk-v').textContent = inner >= 1000 ? `${(Math.round(inner / 100) / 10).toString()} لتر` : `${Math.round(inner / 50) * 50} مل`;
+      $('mk-price').textContent = price;
+      $('mk-desc').textContent = `قطعتك: ارتفاعها ${fmt(st.h)} سم وعرضها ${fmt(wmax * 2)} سم، بطلاء ${mNames[glaze]}`;
+      st.price = price;
+    };
+    // دوران الدولاب وقت السحب بس
+    let spinA = 0, spinRaf = 0;
+    const spin = () => { spinA += 0.09; const s = $('mk-spin'); s.setAttribute('cx', CX + Math.cos(spinA) * 150); s.setAttribute('cy', 432 + Math.sin(spinA) * 16); spinRaf = requestAnimationFrame(spin); };
+    const toSvg = (e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+    const setVal = (h, v) => { st[h.k] = clamp(v, lim[h.k]); render(); };
+    handles.forEach((h) => {
+      h.el.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); h.el.setPointerCapture(e.pointerId); h.el.classList.add('is-drag');
+        if (!reduce()) { svg.classList.add('is-spinning'); spinRaf = requestAnimationFrame(spin); }
+      });
+      h.el.addEventListener('pointermove', (e) => {
+        if (!h.el.hasPointerCapture(e.pointerId)) return;
+        const p = toSvg(e);
+        if (h.axis === 'y') setVal(h, (BASE - p.y - 30) / K); else setVal(h, Math.abs(p.x - CX) / K);
+      });
+      const end = (e) => { h.el.classList.remove('is-drag'); svg.classList.remove('is-spinning'); cancelAnimationFrame(spinRaf); if (h.el.hasPointerCapture?.(e.pointerId)) h.el.releasePointerCapture(e.pointerId); };
+      h.el.addEventListener('pointerup', end); h.el.addEventListener('pointercancel', end);
+      h.el.addEventListener('keydown', (e) => {
+        const step = e.shiftKey ? 2 : 0.5;
+        const map = { ArrowUp: step, ArrowRight: step, ArrowDown: -step, ArrowLeft: -step, PageUp: 2, PageDown: -2 };
+        if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); st[h.k] = lim[h.k][e.key === 'Home' ? 0 : 1]; render(); return; }
+        if (!(e.key in map)) return;
+        e.preventDefault(); setVal(h, st[h.k] + map[e.key] / (h.k === 'h' ? 1 : 2));
+      });
+    });
+    const shapeChips = [...document.querySelectorAll('[data-shape]')];
+    const setShape = (n) => { shapeName = n; st = { ...shapes[n] }; shapeChips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.shape === n))); render(); };
+    shapeChips.forEach((c) => c.addEventListener('click', () => setShape(c.dataset.shape)));
+    document.querySelectorAll('input[name="mglaze"]').forEach((r) => r.addEventListener('change', () => { glaze = r.value; render(); }));
+    $('mk-reset').addEventListener('click', () => setShape(shapeName));
+    $('mk-order').addEventListener('click', () => {
+      cart += 1;
+      $('cart-count').textContent = cart;
+      $('cart-link').setAttribute('aria-label', `السلة، فيها ${cart} قطع`);
+      toast(`انضافت قطعتك للسلة: ${$('mk-h').textContent} بطلاء ${mNames[glaze]}. هذا عرض بس.`);
+    });
+    render();
+    // أول ما يوصل الزائر للقسم: البطن يتمدد وينكمش مرة وحدة عشان يبين إن النقاط تنسحب
+    if (!reduce() && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        io.disconnect();
+        const b0 = st.belly, t0 = performance.now();
+        const step = (t) => { const k = Math.min(1, (t - t0) / 900); st.belly = b0 + Math.sin(k * Math.PI) * 1.6; render(); if (k < 1) requestAnimationFrame(step); else { st.belly = b0; render(); } };
+        setTimeout(() => requestAnimationFrame(step), 500);
+      }, { threshold: 0.6 });
+      io.observe(svg);
+    }
+  }
 
   /* ---------- القائمة على الجوال ---------- */
   const menuBtn = $('menu-btn'), mobileNav = $('mobile-nav');
