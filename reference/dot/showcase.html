@@ -41,17 +41,297 @@ dialog{max-width:min(1000px,calc(100% - 24px));width:100%;border:1px solid var(-
   .lens-readout-item[data-kind=action] .lens-readout-key{border-color:#21857c}
   .lens-readout-item[data-kind=space] .lens-readout-key{border:0;border-inline-end:1px dashed #222e27;background:#f6e4d7}
 }
+/* Edition 03: a visual editorial index, a route selector, a catalogue and a functional work surface. */
+:root{--paper:#fcfbf7;--white:#fff;--ink:#17201b;--muted:#5c665e;--line:#d7dbd3;--shell:1460px;--pad:clamp(24px,4.2vw,64px)}
+body{line-height:1.65}
+header{background:var(--paper)}
+.brand{font-size:29px;letter-spacing:-.06em}
+.brand:after{background:#d17d4e}
+.nav-links a{position:relative;transition:color 200ms}
+.nav-links a[aria-current=location]{color:var(--accent);font-weight:700}
+.nav-links a[aria-current=location]::after{content:"";position:absolute;bottom:7px;inset-inline:0;height:2px;background:var(--accent)}
+.lens-toggle{border:1px solid #9bac9e;color:var(--ink);background:transparent;font-weight:700}
+.hero{padding-top:clamp(24px,4vw,62px)}
+.hero-visual{grid-template-columns:minmax(330px,.75fr) minmax(0,1.25fr);min-height:0;gap:clamp(18px,3vw,46px);background:none}
+.hero-aside{color:var(--ink);background:none;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;padding:0;gap:24px}
+.hero-kicker,.hero-edition{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);padding:0 0 11px;align-items:center}
+.hero-edition{border-top:1px solid var(--line);border-bottom:0;padding:11px 0 0}
+.hero-heading{padding-block:12px 4px}
+.hero-title{font-size:clamp(65px,8.2vw,118px);letter-spacing:-.065em;line-height:1.04;margin:0 0 10px;color:var(--ink)}
+.hero-title span{color:#b8663d;font-weight:700}
+.hero-aside h2{font-size:clamp(26px,3.27vw,47px);letter-spacing:-.04em;line-height:1.35;font-weight:400;margin:0;color:var(--accent)}
+.hero-aside p{display:block;color:var(--muted);opacity:1;font-size:16px;line-height:1.9;max-width:340px;margin:16px 0 22px}
+.hero-aside .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.hero-aside a{background:var(--accent);border:1px solid var(--accent);color:white;min-height:50px;width:fit-content;padding:10px 18px;font-size:14px;gap:24px}
+.hero-aside a:hover{background:var(--ink);color:white}
+.hero-photo{background:#a5a496;min-height:0}
+.hero-photo img{width:100%;height:100%;max-height:none;min-height:0;aspect-ratio:1.40;object-fit:cover;object-position:50% 67%}
+.hero-photo::after{display:none}
+.hero-caption{background:var(--paper);color:var(--ink);bottom:0;inset-inline-start:0;inset-inline-end:auto;padding:13px 18px;min-width:200px;gap:12px}
+.hero-caption .hero-image-dot{height:9px;width:9px;flex:none;border:0;background:#ad683d;border-radius:50%}
+.hero-caption small{font-size:9px;letter-spacing:.12em;color:var(--muted)}
+.hero-bottom{margin-top:22px}
+.index{margin:0;border-block:1px solid var(--line);gap:0}
+.index a{display:grid;grid-template-columns:24px 1fr auto;padding-block:15px;gap:12px;position:relative}
+.index a .arrow{transition:transform 220ms}
+.index a:hover .arrow{transform:translate(-3px,3px)}
+.index a:focus-visible{z-index:2}
+.index strong{font-size:17px;font-weight:700}
+.hero-credit{margin-top:0}
+.section{padding-block:clamp(64px,8.2vw,120px)}
+.scene-label{background:transparent;border:none;border-top:1px solid var(--line);padding:2px 0;color:var(--muted);font-size:12px}
+.scene-label strong{font-weight:400}
+.scene-lens{border-inline-start:0;border:1px solid var(--line);padding-inline:14px;min-height:44px}
+.scene-mode{font-size:11px}
+.travel-heading{display:grid;grid-template-columns:180px 1fr auto;align-items:end;gap:clamp(18px,3vw,40px);padding-bottom:30px}
+.chapter-no{display:grid;gap:6px;align-self:end;color:var(--muted);font-size:12px}
+.travel-heading h2,.work-heading h2{font-size:clamp(43px,7vw,96px);letter-spacing:-.055em;font-weight:700;line-height:1.05}
+.travel-heading h2 span,.work-heading h2 span,.shop-heading h2 span{color:#b8663d}
+.travel-heading p{font-size:15px;color:var(--muted);padding-bottom:4px}
+.travel-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.34fr);gap:28px;align-items:start}
+.travel-frame{grid-template-columns:minmax(0,1.25fr) minmax(0,.92fr);border:0;background:#f1eee6;min-height:460px}
+.travel-photo{display:flex;align-items:stretch;min-height:100%;overflow:hidden}
+.travel-photo img{min-height:460px;max-height:none;width:100%;height:100%;object-position:49% center}
+.travel-photo .picture-label{background:#fcfbf7;color:var(--ink);padding:8px 12px;bottom:0;right:0}
+.travel-copy{padding:clamp(20px,2.8vw,38px);justify-content:center}
+.travel-copy h3{font-size:clamp(28px,3.2vw,44px);line-height:1.22;margin:12px 0 10px}
+.travel-copy p{font-size:14px;line-height:1.8}
+.travel-info{gap:20px;border-top:1px solid #c9c8bd;padding-top:14px;margin:4px 0 21px}
+.travel-tabs{grid-template-columns:1fr;gap:0;align-content:start;border:0;background:transparent;min-height:0}
+.travel-list-title{display:grid;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--muted)}
+.travel-list-title strong{color:var(--ink);font-size:21px}
+.travel-tab,.travel-tab+.travel-tab{border:0;border-bottom:1px solid var(--line);border-inline-start:0;min-height:106px;padding:16px 5px;grid-template-columns:86px minmax(0,1fr);gap:13px}
+.travel-tab img{height:74px;width:86px;filter:saturate(.78);transition:filter 240ms}
+.travel-tab[aria-pressed=true]{background:#e4e8dc;box-shadow:inset -3px 0 var(--accent)}
+.travel-tab:hover img,.travel-tab[aria-pressed=true] img{filter:saturate(1)}
+.travel-tab strong{font-size:14px;line-height:1.5}
+.travel-tab small{font-size:11px}
+.travel-layout>.lens-readout{grid-column:1/-1;grid-row:2}
+.shop-wrap{background:#eee9df;color:#322a23}
+.shop-heading{display:grid;grid-template-columns:1fr minmax(0,1fr) 1fr;align-items:end;gap:24px;border-bottom:1px solid #d2c9ba;padding-bottom:20px;margin-bottom:12px}
+.shop-heading p,.shop-edition{font-size:12px;color:#75675c}
+.shop-heading h2{font-size:clamp(68px,10vw,136px);letter-spacing:-.07em;line-height:.94;justify-self:center;min-width:0}
+.shop-edition{display:grid;justify-items:end;gap:6px}
+.shop-wrap .scene-label{border-top:0}
+.store{border:0;grid-template-columns:minmax(0,1.25fr) minmax(340px,.8fr);background:#f7f4ed;min-height:560px}
+.store-photo{min-height:560px;background:#f4f4f4;overflow:hidden}
+.store-photo img{object-fit:cover;object-position:center center}
+.store-photo[data-product="1"]{background:#12110f}
+.store-photo[data-product="1"] img{object-fit:contain;object-position:center}
+.product-plate{position:absolute;bottom:22px;inset-inline:22px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#4e4b43;font-size:11px;pointer-events:none}
+.store-photo[data-product="1"] .product-plate{color:#fff}
+.store-copy{padding:clamp(24px,4vw,54px)}
+.store-brand{margin-bottom:28px;padding-bottom:12px}
+.store-brand strong{font-size:28px}
+.store-copy h3{font-size:clamp(32px,3.7vw,55px);line-height:1.26;margin-top:7px}
+.store-copy p{max-width:32ch}
+.store-copy .price{margin-top:12px}
+.finish-options{gap:11px}
+.finish{border-radius:0}
+.store .solid{background:#332c25;border-color:#332c25}
+.store-copy .stock-label{color:#716153;font-size:11px}
+.store-copy .price span{color:#2f2821}
+.notes{font-size:12px;color:var(--muted)}
+.work-heading{display:grid;grid-template-columns:1fr minmax(250px,.5fr);gap:30px;align-items:end;padding-bottom:26px}
+.work-heading .mono{display:block;margin-bottom:14px;color:var(--muted)}
+.work-heading p{padding-bottom:4px;color:var(--muted);font-size:15px;max-width:31ch;justify-self:end}
+.work-frame{border:1px solid #d7ded8;border-radius:16px;grid-template-columns:154px minmax(0,1fr);background:#f4f6f2;overflow:hidden;box-shadow:0 12px 40px #243c2410}
+.work-frame .side{background:#fff;border-color:#d7ded8;padding:24px 12px}
+.work-brand{font-size:26px;font-weight:700;letter-spacing:-.05em;padding-inline:7px}
+.side nav a[aria-current=true]{background:#ebf1e8;color:#254c31}
+.work-main{padding:clamp(16px,2.5vw,35px)}
+.work-head{align-items:center;padding-bottom:20px;border:0}
+.work-head h3{font-size:clamp(21px,2.3vw,32px)}
+.work-head small{font-size:12px}
+.work-controls{gap:4px}
+.mini-button{background:white;border:1px solid #dae1da;border-radius:7px}
+.mini-button[aria-pressed=true]{background:#e2ecda;border-color:#c0d3b7;color:#1f4929}
+.field-priority{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.75fr);gap:16px;margin-bottom:16px}
+.field-next{padding:clamp(18px,2.1vw,30px);background:#e5efdb;border:1px solid #d3e0c9;border-radius:10px;position:relative;min-width:0;transition:background 260ms}
+.field-next.is-done{background:#f0f4eb}
+.next-top{display:flex;gap:8px;align-items:center;color:#32573a;font-size:12px;font-weight:700}
+.next-number{margin-inline-start:auto;color:#537252;font-size:10px}
+.next-pulse{width:8px;height:8px;background:#3a7745;border-radius:50%;flex:none}
+.next-content{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0}
+.next-content h4{font-size:clamp(23px,2.5vw,34px);line-height:1.25;margin:0 0 4px;letter-spacing:-.035em}
+.next-content p{color:#4d654d;font-size:13px}
+.route-icon{width:95px;color:#4b7551;flex:none}
+.route-icon svg{width:100%;display:block}
+.field-action{display:flex;width:100%;justify-content:space-between;background:#204b31;border:0;border-radius:6px;min-height:48px;font-size:13px}
+.field-next.is-done .field-action{background:#416b45}
+.coverage{min-width:0;display:flex;align-items:center;flex-direction:column;justify-content:center;background:#fff;border:1px solid #dfe6db;border-radius:10px;padding:14px;gap:6px}
+.coverage-copy{display:flex;justify-content:space-between;align-items:start;width:100%;gap:8px;color:#334b36;font-size:12px;font-weight:700}
+.coverage-copy small{font-size:10px;font-weight:400;color:#617068}
+.coverage-ring{position:relative;width:min(158px,100%);aspect-ratio:1;margin:auto}
+.coverage-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-track,.ring-fill{fill:none;stroke-width:12}
+.ring-track{stroke:#e8eee4}
+.ring-fill{stroke:#42774b;stroke-linecap:round;transition:stroke-dasharray 480ms cubic-bezier(.22,.72,.29,1)}
+.coverage-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.coverage-ring b{font:700 clamp(25px,3.2vw,39px)/1 Arial,sans-serif;color:#204b31;direction:ltr}
+.coverage-ring small{font-size:11px;color:#64736b;margin-top:6px}
+.work-metrics{border:1px solid #dce2de;background:white;border-radius:9px;padding:0 16px}
+.metric{padding:14px 0}
+.metric+.metric{border-inline-start:1px solid #edf0ea;padding-inline-start:18px}
+.metric b{font-size:clamp(22px,2.6vw,34px);letter-spacing:-.04em}
+.work-area{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.chart,.visits{background:white;border:1px solid #dce2de;border-radius:9px;padding:16px;position:relative}
+.chart h4,.visits h4{font-size:16px}
+.chart-axis{position:absolute;left:16px;top:80px;bottom:35px;display:flex;flex-direction:column;justify-content:space-between;color:#57715a;font:10px/1 Arial;direction:ltr}
+.bars{height:152px;margin:22px 0 6px 25px;gap:9px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(50% - 1px),#e9ede7 calc(50% - 1px),#e9ede7 50%);border-bottom-color:#ccd8c9}
+.bar-col span{width:72%;border-radius:4px 4px 0 0;background:#acc8a3;transition:height 450ms cubic-bezier(.22,.72,.29,1)}
+.bar-col:last-child span{background:#42774b}
+.bar-labels{margin-left:25px}
+.visit-row strong{font-size:13px}
+.visit-row .pending{background:#fbf0d8;color:#704e14;padding:3px 8px;border-radius:4px;font-size:10px}
+.visit-row .done{background:#edf6e7;color:#315b37;padding:3px 8px;border-radius:4px;font-size:10px}
+.work-foot{margin-top:14px}
+.lab{padding-block:56px;background:#fff}
+.gallery .source-image{border-radius:0}
+.gallery-head h2{letter-spacing:-.055em}
+@media(max-width:1050px){
+.hero-visual{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr)}
+.hero-title{font-size:clamp(58px,8.6vw,94px)}
+.travel-layout{grid-template-columns:minmax(0,1fr) minmax(200px,.38fr);gap:18px}
+.travel-frame{grid-template-columns:1fr}
+.travel-photo img{min-height:300px;height:300px;max-height:300px}
+.travel-copy{display:grid;grid-template-columns:1fr;gap:0;padding:24px}
+.travel-copy .solid{width:fit-content}
+.travel-heading{grid-template-columns:130px 1fr;gap:22px}
+.travel-heading p{grid-column:2}
+.work-frame{grid-template-columns:130px minmax(0,1fr)}
+.work-frame .side{display:block}
+}
+@media(max-width:767px){
+.hero-visual{grid-template-columns:1fr;gap:20px}
+.hero-title{font-size:clamp(58px,14.8vw,82px)}
+.hero-aside{display:flex;gap:17px}
+.hero-kicker{padding-bottom:8px}
+.hero-heading{padding-block:0}
+.hero-aside h2{font-size:31px;margin:0}
+.hero-aside p{font-size:14px;max-width:36ch;margin:10px 0 14px}
+.hero-aside a{padding:10px 14px;gap:20px;min-height:44px}
+.hero-edition{display:none}
+.hero-photo img{aspect-ratio:1.32;height:auto;min-height:0;max-height:none}
+.hero-caption{bottom:0;padding:8px 12px;font-size:10px;min-width:0;gap:7px}
+.hero-caption small{font-size:8px}
+.hero-bottom{margin-top:14px}
+.index a{display:flex;min-height:66px;align-items:flex-start;flex-direction:column;gap:3px}
+.index strong{font-size:12px}
+.index .arrow{display:none}
+.travel-heading{grid-template-columns:1fr;gap:10px;padding-bottom:18px}
+.travel-heading h2,.work-heading h2{font-size:49px}
+.chapter-no{display:flex;justify-content:space-between}
+.travel-heading p{grid-column:1;font-size:14px}
+.travel-layout{grid-template-columns:1fr;gap:12px}
+.travel-tabs{grid-row:1;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);column-gap:6px}
+.travel-list-title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:0;border-bottom:0;min-height:44px}
+.travel-list-title strong{font-size:15px}
+.travel-tab,.travel-tab+.travel-tab{grid-template-columns:1fr;min-height:99px;gap:7px;padding:8px;border-bottom:0;justify-items:stretch;text-align:start}
+.travel-tab img{width:100%;height:54px}
+.travel-tab strong{font-size:11px;white-space:normal}
+.travel-tab small{display:none}
+.travel-tab[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}
+.travel-frame{grid-row:2;min-height:0}
+.travel-photo img{height:clamp(230px,65vw,380px);min-height:0;max-height:none}
+.travel-copy{padding:20px}
+.travel-copy h3{font-size:32px}
+.travel-copy .solid{width:100%}
+.travel-layout>.lens-readout{grid-row:3}
+.shop-heading{grid-template-columns:1fr auto;gap:8px;align-items:end}
+.shop-heading h2{font-size:76px;grid-row:1/3;grid-column:2}
+.shop-heading p,.shop-edition{font-size:11px}
+.shop-edition{justify-items:start;gap:4px}
+.shop-wrap .scene-label{font-size:10px}
+.store{grid-template-columns:1fr;min-height:0}
+.store-photo{height:clamp(250px,78vw,400px);min-height:0}
+.store-photo img{object-fit:cover;object-position:center}
+.product-plate{bottom:12px;inset-inline:12px}
+.store-copy{padding:22px 17px}
+.store-brand{margin-bottom:16px}
+.store-copy h3{font-size:39px}
+.store-copy p{max-width:none}
+.work-heading{grid-template-columns:1fr;gap:13px;padding-bottom:18px}
+.work-heading p{justify-self:start;max-width:none;font-size:14px}
+.work-frame{grid-template-columns:1fr;border-radius:10px}
+.work-frame .side{display:none}
+.work-main{padding:14px 10px}
+.work-head{display:grid;gap:10px;padding-bottom:13px}
+.work-head h3{font-size:22px}
+.field-priority{grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+.field-next{padding:16px}
+.next-content{margin:12px 0 14px}
+.next-content h4{font-size:27px}
+.route-icon{width:80px}
+.coverage{display:grid;grid-template-columns:1fr 100px;gap:5px;padding:9px 12px}
+.coverage-copy{display:grid;gap:6px;align-content:center;font-size:13px}
+.coverage-ring{width:100px}
+.coverage-ring b{font-size:26px}
+.work-metrics{padding:0 8px}
+.metric b{font-size:23px}
+.metric+.metric{padding-inline-start:8px}
+.work-area{grid-template-columns:1fr;gap:10px;margin-top:10px}
+.chart,.visits{padding:13px}
+.bars{height:124px}
+.chart-axis{left:13px;top:72px;bottom:34px}
+.lab{background:transparent}
+}
+@media(max-width:355px){
+:root{--pad:14px}
+.hero-title{font-size:55px}.hero-aside h2{font-size:27px}
+.travel-heading h2,.work-heading h2{font-size:41px}
+.shop-heading h2{font-size:62px}
+.store-copy h3{font-size:34px}
+.mini-button{padding-inline:8px}
+.travel-list-title .mono{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
 </style></head>
 <body><a class="skip" href="#main">تجاوز إلى المحتوى</a>
 <header><div class="container nav"><a href="#main" class="brand" aria-label="مِعيار، البداية">مِعيار</a><nav id="nav-links" class="nav-links" aria-label="أقسام المعرض"><a href="#travel">سفر</a><a href="#shop">متجر</a><a href="#dashboard">لوحة عمل</a><a href="#references">المراجع</a></nav><div class="lens-toolbar"><button id="lens-toggle" type="button" class="lens-toggle" aria-pressed="false" aria-describedby="lens-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><path d="M12 7v10M7 12h10"/></svg><span>عدسة التصميم</span></button></div><button id="menu-toggle" class="menu-btn" aria-label="فتح القائمة" aria-controls="nav-links" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div></header>
 <main id="main">
-<div class="container hero"><div class="hero-top"><div><span class="tag">استوديو التجارب البصرية · الإصدار الثاني</span><h1 class="hero-title">فكرة تُرى.<br><span>وتجربة تُحسّ.</span></h1></div><div class="hero-intro"><p>ثلاث واجهات فعلية، بثلاث شخصيات مختلفة. جرّبها على شاشة جوالك، وافتح عدسة التصميم لترى القياسات التي صنعتها.</p><a href="#travel">ابدأ التجربة <span class="arrow" aria-hidden="true">↓</span></a><p id="lens-hint" class="sr-only">يعرض قياسات حقيقية؛ على الجوال تظهر المسميات والأرقام أسفل المشهد دون تغطية النص.</p><p id="lens-status" class="sr-only" role="status"></p></div></div>
-<div class="hero-visual lens-target" id="lens-hero"><div class="hero-photo"><img src="assets/hero.webp" width="1600" height="1067" alt="مبانٍ طينية في العلا أمام الجبال الصخرية في ضوء المساء" fetchpriority="high"><span class="hero-caption"><span></span> العلا، المملكة العربية السعودية</span></div><aside class="hero-aside"><div><span class="mono">01 / EXPERIENCE</span><h2>لكل مكان<br>إيقاعه.</h2><p>الصور ليست زينة. هي بداية القصة، والواجهة تقودك إلى الخطوة التالية.</p></div><a href="#travel">استكشف المشهد <span class="arrow" aria-hidden="true">↙</span></a></aside></div><div class="credit-inline hero-credit">الصورة: <a href="https://unsplash.com/photos/traditional-desert-architecture-with-a-large-rocky-mountain-backdrop-DSlNiNzo2jw" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Ameer Albahouth · Unsplash ↗</a></div>
-<nav class="index" aria-label="المشاهد الثلاثة"><a href="#travel"><span><span class="mono">01 / TRAVEL</span><br><strong>قصة المكان</strong></span><span class="arrow" aria-hidden="true">↙</span></a><a href="#shop"><span><span class="mono">02 / OBJECT</span><br><strong>قيمة المنتج</strong></span><span class="arrow" aria-hidden="true">↙</span></a><a href="#dashboard"><span><span class="mono">03 / WORK</span><br><strong>وضوح العمل</strong></span><span class="arrow" aria-hidden="true">↙</span></a></nav></div>
-<section id="travel" class="container section"><div class="section-head"><div><span class="tag">01 · مواقع التجارب</span><h2>المكان أولًا.</h2></div><p>تكوين تحريري، صور حقيقية، وانتقال واضح من الاستكشاف إلى الاختيار. المساحة تتبع القصة لا عدد البطاقات.</p></div><div class="scene-label"><strong>على مهل / دليل استكشاف</strong><div class="scene-tools"><span class="scene-mode">واجهة تجريبية · تفاعلية</span><button type="button" class="scene-lens" aria-pressed="false">عدسة</button></div></div>
-<div class="travel-frame lens-target" id="lens-travel"><div class="travel-photo"><img id="travel-image" src="assets/arch.webp" width="1600" height="884" alt="صخرة طبيعية على شكل قوس في العلا" loading="lazy"><span class="picture-label" id="travel-location">العلا · تضاريس طبيعية</span></div><div class="travel-copy"><span class="mono" id="travel-count">01 — 03</span><h3 id="travel-title">وقتٌ للصمت.</h3><p id="travel-desc">مساحة مفتوحة بين صخور العلا. مسار تجريبي يضع المشهد الطبيعي في المقدمة ويُبقي الخطوة التالية قريبة.</p><div class="credit-inline travel-credit">الصورة: <a id="travel-credit" href="https://unsplash.com/photos/sandstone-arch-in-alula-l7gAwgaX_6E" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Samina Musharraf · Unsplash ↗</a></div><div class="travel-info"><span><b id="travel-duration">مسار قصير</b><br>نوع التجربة</span><span><b id="travel-kind">طبيعة</b><br>الاهتمام</span></div><button id="plan-add" type="button" class="solid">أضف للمسار <span aria-hidden="true">＋</span></button><p id="plan-status" class="plan-status" role="status"></p><button id="plan-preview" class="plan-preview" type="button" hidden>معاينة المسار المختار ↗</button></div></div><div class="travel-tabs" role="group" aria-label="اختيار المشهد"><button class="travel-tab" data-dest="0" aria-pressed="true"><img src="assets/arch.webp" alt="" loading="lazy"><span><strong>بين الصخور</strong><small>طبيعة</small></span></button><button class="travel-tab" data-dest="1" aria-pressed="false"><img src="assets/hero.webp" alt="" loading="lazy"><span><strong>طين وحكايات</strong><small>عمارة</small></span></button><button class="travel-tab" data-dest="2" aria-pressed="false"><img src="assets/rocks.webp" alt="" loading="lazy"><span><strong>رحابة الوادي</strong><small>مشي</small></span></button></div><div class="notes"><span>صور فوتوغرافية حقيقية، وليست من مواقع المراجع.</span><span>تبديل واضح، بلا حركة دخول تحجب المحتوى.</span></div></section>
-<section id="shop" class="shop-wrap"><div class="container section"><div class="section-head"><div><span class="tag">02 · مواقع البيع</span><h2>المنتج يتكلم.</h2></div><p>إحساس مختلف تمامًا. دفء الخامات، صورة موجهة، سعر قابل للقراءة، وخيارات تؤدي إلى إجراء واحد.</p></div><div class="scene-label"><strong>أثر / متجر أغراض يومية</strong><div class="scene-tools"><span class="scene-mode">نموذج شراء محلي · لا دفع</span><button type="button" class="scene-lens" aria-pressed="false">عدسة</button></div></div><div class="store lens-target" id="lens-store"><div class="store-photo"><img id="product-image" src="assets/pottery.webp" width="1200" height="675" alt="كوب خزفي يدوي داكن فوق صحن ترابي" loading="lazy"><span class="picture-label">صورة توضيحية حقيقية</span></div><div class="store-copy"><div class="store-brand"><strong>أثَر.</strong><button type="button" class="cart" id="cart-open" aria-label="فتح السلة، صفر منتجات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg> السلة <b id="cart-count" class="en">0</b></button></div><span class="stock-label">مجموعة منزلية · نموذج توضيحي</span><h3 id="product-title">كوب من الطين.</h3><div class="price"><span id="product-price" class="en">78</span><small>ريال سعودي · سعر تجريبي</small></div><p id="product-desc">سطح طبيعي وحواف ناعمة، وتكوين بسيط يترك للصورة أن تشرح الملمس.</p><div class="credit-inline store-credit photo-credit">الصورة: <a id="product-credit" href="https://unsplash.com/photos/handmade-ceramic-cup-and-saucer-gE9NCV_Rths" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Max Tcvetkov · Unsplash ↗</a></div><strong style="font-size:13px">اختر المظهر</strong><div class="finish-options" role="group" aria-label="مظهر المنتج"><button type="button" class="finish" data-product="0" aria-pressed="true"><i class="swatch" style="--swatch:#4b3c33"></i> ترابي</button><button type="button" class="finish" data-product="1" aria-pressed="false"><i class="swatch" style="--swatch:#a3ad9b"></i> هادئ</button></div><div class="qty-row"><div class="qty" aria-label="الكمية"><button id="qty-minus" aria-label="تقليل الكمية">−</button><output id="quantity">1</output><button id="qty-plus" aria-label="زيادة الكمية">+</button></div><button class="solid" id="cart-add">أضف للسلة <span aria-hidden="true">←</span></button></div><p id="cart-status" class="store-status" role="status"></p><details><summary>حول المثال</summary><p>المواصفات والسعر والشراء للتجربة فقط. الصور المرخصة مستقلة، ولا تمثل مخزونًا أو علامة تجارية حقيقية.</p></details></div></div><div class="notes"><span>الصور تتغير مع الاختيار وليس لتزيين الصفحة.</span><span>السلة تحسب الكمية والمجموع محليًا.</span></div></div></section>
-<section id="dashboard" class="container section dashboard"><div class="section-head"><div><span class="tag">03 · واجهات العمل</span><h2>ما يحتاجه المستخدم.</h2></div><p>مو كل موقع يحتاج هيرو. لوحة العمل تُبقي الأرقام المهمة والإجراء القادم قريبين، بتوزيع كثيف لكن قابل للقراءة.</p></div><div class="scene-label"><strong>موجز / زيارات المندوبين</strong><div class="scene-tools"><span class="scene-mode">بيانات افتراضية · تفاعلية</span><button type="button" class="scene-lens" aria-pressed="false">عدسة</button></div></div><div class="work-frame lens-target" id="work-frame" dir="rtl" lang="ar"><aside class="side"><div class="work-brand"><i aria-hidden="true"></i><span id="work-brand">موجز</span></div><nav aria-label="التنقل داخل النموذج"><a aria-current="true" href="#work-main"><span aria-hidden="true">▦</span><span data-ar="نظرة عامة" data-en="Overview">نظرة عامة</span></a><a href="#visits"><span aria-hidden="true">☷</span><span data-ar="الزيارات" data-en="Visits">الزيارات</span></a></nav></aside><div id="work-main" class="work-main"><div class="work-head"><div><h3 data-ar="مساء الخير، فريق جدة" data-en="Good evening, Jeddah team">مساء الخير، فريق جدة</h3><small data-ar="مستوى التغطية الميدانية · نموذج" data-en="Field coverage · Demo">مستوى التغطية الميدانية · نموذج</small></div><div class="work-controls" role="group" aria-label="الفترة واللغة"><button class="mini-button period" data-period="week" aria-pressed="true" data-ar="الأسبوع" data-en="Week">الأسبوع</button><button class="mini-button period" data-period="month" aria-pressed="false" data-ar="الشهر" data-en="Month">الشهر</button><button class="mini-button" id="lang-ar" aria-pressed="true" lang="ar">عربي</button><button class="mini-button" id="lang-en" aria-pressed="false" lang="en">EN</button></div></div><div class="work-metrics"><div class="metric"><small data-ar="تمت الزيارة" data-en="Visited">تمت الزيارة</small><b id="metric-visits">32</b><span id="metric-growth">+8</span></div><div class="metric"><small data-ar="المتبقي" data-en="Remaining">المتبقي</small><b id="metric-remain">13</b><span data-ar="من الهدف" data-en="To target">من الهدف</span></div><div class="metric"><small data-ar="نسبة الإنجاز" data-en="Completion">نسبة الإنجاز</small><b id="metric-ratio">71%</b><span data-ar="المجموع" data-en="Total">المجموع</span></div></div><div class="work-area"><div class="chart"><h4 data-ar="وتيرة الزيارات" data-en="Visit activity">وتيرة الزيارات</h4><p data-ar="مقارنة الزيارات في الفترة" data-en="Visits during selected period">مقارنة الزيارات في الفترة</p><div class="bars" id="bars" role="img" aria-label="زيارات الأسبوع: 4، 3، 6، 4، 5، 3، 7"><div class="bar-col"><span style="--v:57%"></span></div><div class="bar-col"><span style="--v:43%"></span></div><div class="bar-col"><span style="--v:86%"></span></div><div class="bar-col"><span style="--v:57%"></span></div><div class="bar-col"><span style="--v:71%"></span></div><div class="bar-col"><span style="--v:43%"></span></div><div class="bar-col"><span style="--v:100%"></span></div></div><div class="bar-labels" id="bar-labels"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></div></div><div class="visits" id="visits"><h4 data-ar="الزيارات الأخيرة" data-en="Recent visits">الزيارات الأخيرة</h4><div class="visit-list"><div class="visit-row"><div><strong data-ar="مركز الشاطئ" data-en="Al Shati Center">مركز الشاطئ</strong><br><span data-ar="الأحد · 10:40" data-en="Sun · 10:40">الأحد · 10:40</span></div><span class="done" data-ar="تمت" data-en="Done">تمت</span></div><div class="visit-row"><div><strong data-ar="محلات الصفا" data-en="Al Safa shops">محلات الصفا</strong><br><span data-ar="الأحد · 12:10" data-en="Sun · 12:10">الأحد · 12:10</span></div><span class="done" data-ar="تمت" data-en="Done">تمت</span></div><div class="visit-row"><div><strong data-ar="سوق النزهة" data-en="Al Nuzha market">سوق النزهة</strong><br><span data-ar="الاثنين · 09:00" data-en="Mon · 09:00">الاثنين · 09:00</span></div><span class="pending" data-ar="موعد قادم" data-en="Upcoming">موعد قادم</span></div></div></div></div><div class="work-foot"><span class="dot"></span><span data-ar="البيانات للعرض فقط، لا اتصال بخادم" data-en="Demo data, no server connection">البيانات للعرض فقط، لا اتصال بخادم</span></div></div></div><div class="notes"><span>جرب تغيير الفترة ثم تبديل العربية والإنجليزية.</span><span>المحتوى الأولوي يبقى أولًا على الجوال.</span></div></section>
+<div class="container hero">
+  <div class="hero-visual lens-target" id="lens-hero">
+    <aside class="hero-aside">
+      <div class="hero-kicker"><span class="mono">MIYAR / 03</span><span>معرض تصميم تفاعلي</span></div>
+      <div class="hero-heading">
+        <h1 class="hero-title">التصميم<br>يُرى<span>.</span></h1>
+        <h2>قبل أن يُشرح.</h2>
+        <p>ثلاث تجارب، كل واحدة بأسلوبها الخاص. تنقّل بينها، واكشف ما وراءها بعدسة التصميم.</p>
+        <a href="#travel">تصفّح التجارب <span aria-hidden="true">↙</span></a>
+        <p id="lens-hint" class="sr-only">يعرض قياسات حقيقية؛ على الجوال تظهر المسميات والأرقام أسفل المشهد دون تغطية النص.</p><p id="lens-status" class="sr-only" role="status"></p>
+      </div>
+      <div class="hero-edition"><span>العدد 03</span><span>يناير 2027</span></div>
+    </aside>
+    <div class="hero-photo">
+       <img src="assets/hero.webp" width="1600" height="1067" alt="مبانٍ طينية في العلا أمام الجبال الصخرية في ضوء المساء" fetchpriority="high">
+       <div class="hero-caption"><span class="hero-image-dot"></span><div>العلا، المملكة العربية السعودية<br><small class="mono">01 / FIELD NOTES</small></div></div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <nav class="index" aria-label="المشاهد الثلاثة">
+      <a href="#travel"><span class="mono">01</span><strong>قصة المكان</strong><span class="arrow" aria-hidden="true">↙</span></a>
+      <a href="#shop"><span class="mono">02</span><strong>قيمة المنتج</strong><span class="arrow" aria-hidden="true">↙</span></a>
+      <a href="#dashboard"><span class="mono">03</span><strong>وضوح العمل</strong><span class="arrow" aria-hidden="true">↙</span></a>
+    </nav>
+    <div class="credit-inline hero-credit">الصورة: <a href="https://unsplash.com/photos/traditional-desert-architecture-with-a-large-rocky-mountain-backdrop-DSlNiNzo2jw" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Ameer Albahouth · Unsplash ↗︎</a></div>
+  </div>
+</div>
+<section id="travel" class="container section"><div class="travel-heading"><div class="chapter-no"><span class="mono">EXPERIENCE / 01</span><span>سفر واستكشاف</span></div><h2>على مهل<span>.</span></h2><p>دع الصورة تقودك، ثم اختر الوجهة.</p></div><div class="scene-label"><strong>على مهل / دليل استكشاف</strong><div class="scene-tools"><span class="scene-mode">واجهة تجريبية · تفاعلية</span><button type="button" class="scene-lens" aria-pressed="false">عدسة</button></div></div>
+<div class="travel-layout"><div class="travel-frame lens-target" id="lens-travel"><div class="travel-photo"><img id="travel-image" src="assets/arch.webp" width="1600" height="884" alt="صخرة طبيعية على شكل قوس في العلا" loading="lazy"><span class="picture-label" id="travel-location">العلا · تضاريس طبيعية</span></div><div class="travel-copy"><span class="mono" id="travel-count">01 — 03</span><h3 id="travel-title">وقتٌ للصمت.</h3><p id="travel-desc">مساحة مفتوحة بين صخور العلا. مسار تجريبي يضع المشهد الطبيعي في المقدمة ويُبقي الخطوة التالية قريبة.</p><div class="credit-inline travel-credit">الصورة: <a id="travel-credit" href="https://unsplash.com/photos/sandstone-arch-in-alula-l7gAwgaX_6E" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Samina Musharraf · Unsplash ↗︎</a></div><div class="travel-info"><span><b id="travel-duration">مسار قصير</b><br>نوع التجربة</span><span><b id="travel-kind">طبيعة</b><br>الاهتمام</span></div><button id="plan-add" type="button" class="solid">أضف للمسار <span aria-hidden="true">＋</span></button><p id="plan-status" class="plan-status" role="status"></p><button id="plan-preview" class="plan-preview" type="button" hidden>معاينة المسار المختار ↗</button></div></div><div class="travel-tabs" role="group" aria-label="اختيار المشهد"><div class="travel-list-title"><span class="mono">THE ROUTE / 03</span><strong>اختر وجهتك</strong></div><button class="travel-tab" data-dest="0" aria-pressed="true"><img src="assets/arch.webp" alt="" loading="lazy"><span><strong>بين الصخور</strong><small>طبيعة</small></span></button><button class="travel-tab" data-dest="1" aria-pressed="false"><img src="assets/hero.webp" alt="" loading="lazy"><span><strong>طين وحكايات</strong><small>عمارة</small></span></button><button class="travel-tab" data-dest="2" aria-pressed="false"><img src="assets/rocks.webp" alt="" loading="lazy"><span><strong>رحابة الوادي</strong><small>مشي</small></span></button></div></div><div class="notes"><span>صور فوتوغرافية حقيقية، وليست من مواقع المراجع.</span><span>تبديل واضح، بلا حركة دخول تحجب المحتوى.</span></div></section>
+<section id="shop" class="shop-wrap"><div class="container section"><div class="shop-heading"><div><span class="mono">OBJECTS / 02</span><p>أشياء صغيرة ليوم أجمل.</p></div><h2>أثَر<span>.</span></h2><div class="shop-edition"><span>المجموعة الأولى</span><span class="mono">OBJECT 001 — 002</span></div></div><div class="scene-label"><strong>أثر / متجر أغراض يومية</strong><div class="scene-tools"><span class="scene-mode">نموذج شراء محلي · لا دفع</span><button type="button" class="scene-lens" aria-pressed="false">عدسة</button></div></div><div class="store lens-target" id="lens-store"><div class="store-photo"><img id="product-image" src="assets/pottery.webp" width="1300" height="867" alt="كوب خزفي أبيض منفرد على خلفية بيضاء" loading="lazy"><div class="product-plate"><span class="mono" id="product-index">001 / 002</span><span>تصوير حقيقي</span></div></div><div class="store-copy"><div class="store-brand"><strong>أثَر.</strong><button type="button" class="cart" id="cart-open" aria-label="فتح السلة، صفر منتجات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg> السلة <b id="cart-count" class="en">0</b></button></div><span class="stock-label">أشكال يومية · نموذج توضيحي</span><h3 id="product-title">كوب الصباح.</h3><div class="price"><span id="product-price" class="en">78</span><small>ريال سعودي · سعر تجريبي</small></div><p id="product-desc">أبيض بتفاصيل قليلة. مقبض واضح، وشكل هادئ يترك للصورة أن تشرح المنتج.</p><div class="credit-inline store-credit photo-credit">الصورة: <a id="product-credit" href="https://unsplash.com/photos/white-mug-against-white-background-ORo_hNxd4Ks" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Brunxs · Unsplash ↗︎</a></div><strong style="font-size:13px">اختر المظهر</strong><div class="finish-options" role="group" aria-label="مظهر المنتج"><button type="button" class="finish" data-product="0" aria-pressed="true"><i class="swatch" style="--swatch:#fff"></i> أبيض</button><button type="button" class="finish" data-product="1" aria-pressed="false"><i class="swatch" style="--swatch:#79604b"></i> ترابي</button></div><div class="qty-row"><div class="qty" aria-label="الكمية"><button id="qty-minus" aria-label="تقليل الكمية">−</button><output id="quantity">1</output><button id="qty-plus" aria-label="زيادة الكمية">+</button></div><button class="solid" id="cart-add">أضف للسلة <span aria-hidden="true">←</span></button></div><p id="cart-status" class="store-status" role="status"></p><details><summary>حول المثال</summary><p>المواصفات والسعر والشراء للتجربة فقط. الصور المرخصة مستقلة، ولا تمثل مخزونًا أو علامة تجارية حقيقية.</p></details></div></div><div class="notes"><span>الصور تتغير مع الاختيار وليس لتزيين الصفحة.</span><span>السلة تحسب الكمية والمجموع محليًا.</span></div></div></section>
+<section id="dashboard" class="container section dashboard"><div class="work-heading"><div><span class="mono">WORK / 03</span><h2>العمل أوضح<span>.</span></h2></div><p>عندما يكون الوقت مهمًا، يبدأ التصميم بالإجراء القادم لا بالزخرفة.</p></div><div class="scene-label"><strong>موجز / زيارات المندوبين</strong><div class="scene-tools"><span class="scene-mode">بيانات افتراضية · تفاعلية</span><button type="button" class="scene-lens" aria-pressed="false">عدسة</button></div></div><div class="work-frame lens-target" id="work-frame" dir="rtl" lang="ar"><aside class="side"><div class="work-brand"><i aria-hidden="true"></i><span id="work-brand">موجز</span></div><nav aria-label="التنقل داخل النموذج"><a aria-current="true" href="#work-main"><span aria-hidden="true">▦</span><span data-ar="نظرة عامة" data-en="Overview">نظرة عامة</span></a><a href="#visits"><span aria-hidden="true">☷</span><span data-ar="الزيارات" data-en="Visits">الزيارات</span></a></nav></aside><div id="work-main" class="work-main"><div class="work-head"><div><h3 data-ar="مساء الخير، فريق جدة" data-en="Good evening, Jeddah team">مساء الخير، فريق جدة</h3><small data-ar="مستوى التغطية الميدانية · نموذج" data-en="Field coverage · Demo">مستوى التغطية الميدانية · نموذج</small></div><div class="work-controls" role="group" aria-label="الفترة واللغة"><button class="mini-button period" data-period="week" aria-pressed="true" data-ar="الأسبوع" data-en="Week">الأسبوع</button><button class="mini-button period" data-period="month" aria-pressed="false" data-ar="الشهر" data-en="Month">الشهر</button><button class="mini-button" id="lang-ar" aria-pressed="true" lang="ar">عربي</button><button class="mini-button" id="lang-en" aria-pressed="false" lang="en">EN</button></div></div><div class="field-priority">
+  <div class="field-next">
+    <div class="next-top"><span class="next-pulse" aria-hidden="true"></span><span id="next-heading">وجهتك التالية</span><span class="next-number mono">01 / 13</span></div>
+    <div class="next-content"><div><h4 data-ar="سوق النزهة" data-en="Al Nuzha market">سوق النزهة</h4><p data-ar="جدة · زيارة مجدولة" data-en="Jeddah · Scheduled visit">جدة · زيارة مجدولة</p></div>
+    <div class="route-icon" aria-hidden="true"><svg viewBox="0 0 90 72"><path d="M12 52C26 19 39 67 55 38S72 12 78 13" fill="none" stroke="currentColor" stroke-dasharray="5 5" stroke-width="2"/><circle cx="12" cy="52" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M78 4a10 10 0 0 1 10 10c0 8-10 17-10 17S68 22 68 14A10 10 0 0 1 78 4Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="78" cy="14" r="3" fill="currentColor"/></svg></div></div>
+    <button class="solid field-action" id="visit-action"><span id="visit-action-label">سجّل الزيارة</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 12l4 4 8-8"/></svg></button><span id="visit-status" class="sr-only" role="status"></span>
+  </div>
+  <div class="coverage">
+    <div class="coverage-copy"><span data-ar="تغطية المسار" data-en="Route coverage">تغطية المسار</span><small data-ar="مقابل الهدف" data-en="Against target">مقابل الهدف</small></div>
+    <div class="coverage-ring" id="coverage-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="ring-track" cx="70" cy="70" r="59"/><circle class="ring-fill" cx="70" cy="70" r="59" pathLength="100" id="ring-fill" stroke-dasharray="71 100"/></svg><div><b id="ring-ratio">71%</b><small data-ar="مكتمل" data-en="complete">مكتمل</small></div></div>
+  </div>
+</div><div class="work-metrics"><div class="metric"><small data-ar="تمت الزيارة" data-en="Visited">تمت الزيارة</small><b id="metric-visits">32</b><span id="metric-growth">+8</span></div><div class="metric"><small data-ar="المتبقي" data-en="Remaining">المتبقي</small><b id="metric-remain">13</b><span data-ar="من الهدف" data-en="To target">من الهدف</span></div><div class="metric"><small data-ar="الهدف" data-en="Target">الهدف</small><b id="metric-target">45</b><span data-ar="زيارة" data-en="Visits">زيارة</span></div></div><div class="work-area"><div class="chart"><h4 data-ar="وتيرة الزيارات" data-en="Visit activity">وتيرة الزيارات</h4><p data-ar="مقارنة الزيارات في الفترة" data-en="Visits during selected period">مقارنة الزيارات في الفترة</p><div class="chart-axis"><span id="chart-max">7</span><span id="chart-mid">4</span><span>0</span></div><div class="bars" id="bars" role="img" aria-label="زيارات الأسبوع: 4، 3، 6، 4، 5، 3، 7"><div class="bar-col"><span style="--v:57%"></span></div><div class="bar-col"><span style="--v:43%"></span></div><div class="bar-col"><span style="--v:86%"></span></div><div class="bar-col"><span style="--v:57%"></span></div><div class="bar-col"><span style="--v:71%"></span></div><div class="bar-col"><span style="--v:43%"></span></div><div class="bar-col"><span style="--v:100%"></span></div></div><div class="bar-labels" id="bar-labels"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></div></div><div class="visits" id="visits"><h4 data-ar="الزيارات الأخيرة" data-en="Recent visits">الزيارات الأخيرة</h4><div class="visit-list"><div class="visit-row"><div><strong data-ar="مركز الشاطئ" data-en="Al Shati Center">مركز الشاطئ</strong><br><span data-ar="الأحد · 10:40" data-en="Sun · 10:40">الأحد · 10:40</span></div><span class="done" data-ar="تمت" data-en="Done">تمت</span></div><div class="visit-row"><div><strong data-ar="محلات الصفا" data-en="Al Safa shops">محلات الصفا</strong><br><span data-ar="الأحد · 12:10" data-en="Sun · 12:10">الأحد · 12:10</span></div><span class="done" data-ar="تمت" data-en="Done">تمت</span></div><div class="visit-row"><div><strong data-ar="سوق النزهة" data-en="Al Nuzha market">سوق النزهة</strong><br><span data-ar="الاثنين · 09:00" data-en="Mon · 09:00">الاثنين · 09:00</span></div><span class="pending" id="next-row-status">موعد قادم</span></div></div></div></div><div class="work-foot"><span class="dot"></span><span data-ar="البيانات للعرض فقط، لا اتصال بخادم" data-en="Demo data, no server connection">البيانات للعرض فقط، لا اتصال بخادم</span></div></div></div><div class="notes"><span>جرب تغيير الفترة ثم تبديل العربية والإنجليزية.</span><span>المحتوى الأولوي يبقى أولًا على الجوال.</span></div></section>
 <section class="container lab" id="details"><div class="lab-grid"><div><span class="tag">مختبر التفاصيل</span><h2>نظام واحد.<br>خيارات مفتوحة.</h2><p>غيّر نبرة المعرض. كل مشهد يحتفظ بهويته، والقيم المقترحة نقطة بداية وليست اعتمادًا نهائيًا.</p><div class="tones" role="group" aria-label="نبرة المعرض"><button class="tone" data-tone="oasis" aria-pressed="true"><i style="--swatch:#335747"></i> زيتوني</button><button class="tone" data-tone="clay" aria-pressed="false"><i style="--swatch:#87452e"></i> طيني</button><button class="tone" data-tone="coast" aria-pressed="false"><i style="--swatch:#31566d"></i> بحري</button></div><p id="tone-status" role="status" class="sr-only">زيتوني</p></div><div class="specs"><div class="spec"><span class="mono">TYPE / AR</span><strong>مساحة للتنفّس.</strong><p>عنوان 32–96px · خط عربي محلي</p></div><div class="spec"><span class="mono">TYPE / EN</span><strong lang="en" dir="ltr" class="en">Quiet precision.</strong><p>تباين في الوزن والارتفاع</p></div><div class="spec scale"><span class="mono">SPACING / 04 BASE</span><div class="scale-visual" aria-label="سلم المسافات 4 و8 و16 و24 و32 و48 و64"><span><i style="--size:4px"></i>4</span><span><i style="--size:8px"></i>8</span><span><i style="--size:16px"></i>16</span><span><i style="--size:24px"></i>24</span><span><i style="--size:32px"></i>32</span><span><i style="--size:48px"></i>48</span><span><i style="--size:64px"></i>64</span></div><p>تتغير الفجوات بحسب العلاقة والأولوية.</p></div><div class="spec"><span class="mono">ACTION</span><strong>44–48px</strong><p>أهداف لمس مريحة</p></div><div class="spec"><span class="mono">MOTION</span><strong>200ms</strong><p>انتقال قصير، ويختفي عند تقليل الحركة.</p></div></div></div></section>
 <section id="references" class="container section"><div class="gallery-head"><div><span class="tag">المراجع الميدانية</span><h2>وراء كل قرار.</h2></div><p>12 مقتطفًا حقيقيًا من المواقع المفتوحة. اضغط الصورة للتكبير أو افتح المصدر. هذه أدلة نقدية وليست أصولًا للتصميم.</p></div><div class="gallery" id="gallery"></div><noscript><p>للقطات كاملة افتح <a href="references.md">سجل المراجع</a>.</p></noscript></section>
 </main><footer class="footer"><div class="container"><div class="footer-body"><div><h2>التصميم قرار.<br>مو قالب جاهز.</h2><p>المعرض للتجربة، والأرقام والأدلة للمراجعة.<br>اختيار الهوية النهائية لصاحب المشروع.</p></div><nav class="footer-links" aria-label="مستندات المرجع"><a href="README.md">دليل الاستخدام ↗</a><a href="rules.md">القواعد السبع ↗</a><a href="references.md">المصادر والقياسات ↗</a><a href="verification.md">اختبارات العرض ↗</a><a href="assets/CREDITS.md">حقوق الصور والخط ↗</a><a href="#main">العودة للأعلى ↑</a></nav></div><div class="fine"><span>مِعيار · مرجع Dot · يناير 2027</span><span class="mono">ORIGINAL DEMOS / NO LIVE TRANSACTIONS</span></div></div></footer>
@@ -61,16 +341,26 @@ dialog{max-width:min(1000px,calc(100% - 24px));width:100%;border:1px solid var(-
 <script>
 'use strict';const $=id=>document.getElementById(id);const all=s=>Array.from(document.querySelectorAll(s));const pressed=(items,active)=>items.forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
 const menu=$('menu-toggle'),nav=$('nav-links');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','فتح القائمة')}menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','إغلاق القائمة')}});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
-const destinations=[{img:'arch',alt:'صخرة طبيعية على شكل قوس في العلا',location:'العلا · تضاريس طبيعية',title:'وقتٌ للصمت.',desc:'مساحة مفتوحة بين صخور العلا. مسار تجريبي يضع المشهد الطبيعي في المقدمة ويُبقي الخطوة التالية قريبة.',duration:'مسار قصير',kind:'طبيعة',name:'بين الصخور'},{img:'hero',alt:'مبانٍ طينية أمام جبال العلا',location:'العلا · عمارة طينية',title:'حكايات من الطين.',desc:'تتغير الواجهة عندما تصبح التفاصيل المعمارية هي القصة. لون الصورة يؤطر التجربة دون زخرفة إضافية.',duration:'جولة مشي',kind:'عمارة',name:'طين وحكايات'},{img:'rocks',alt:'وادٍ صخري وأرض متشققة تحت السماء الزرقاء',location:'العلا · الوادي',title:'للرحابة معناها.',desc:'مشهد واسع وخطوات قليلة. النص لا ينافس الأفق والإجراء يبقى في المكان نفسه.',duration:'مسار مفتوح',kind:'مشي',name:'رحابة الوادي'}];let selected=0;const plan=new Set();function updatePlan(){let added=plan.has(selected);$('plan-add').textContent=added?'أُضيف للمسار ✓':'أضف للمسار ＋';$('plan-add').setAttribute('aria-pressed',String(added));$('plan-status').textContent=plan.size?`المسار التجريبي: ${plan.size} ${plan.size===1?'محطة':'محطات'}.`:'';$('plan-preview').hidden=!plan.size}all('.travel-tab').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.dest);const d=destinations[selected];pressed(all('.travel-tab'),b);$('travel-image').src=`assets/${d.img}.webp`;$('travel-image').alt=d.alt;const dims=[[1600,884],[1600,1067],[1467,1100]][selected];$('travel-image').width=dims[0];$('travel-image').height=dims[1];const credits=[['Samina Musharraf','https://unsplash.com/photos/sandstone-arch-in-alula-l7gAwgaX_6E'],['Ameer Albahouth','https://unsplash.com/photos/traditional-desert-architecture-with-a-large-rocky-mountain-backdrop-DSlNiNzo2jw'],['M K','https://unsplash.com/photos/E7dXqlqma34']];$('travel-credit').textContent=credits[selected][0]+' · Unsplash ↗';$('travel-credit').href=credits[selected][1];['location','title','desc','duration','kind'].forEach(k=>$('travel-'+k).textContent=d[k]);$('travel-count').textContent=`0${selected+1} — 03`;updatePlan()}));$('plan-add').addEventListener('click',()=>{if(plan.has(selected))plan.delete(selected);else plan.add(selected);updatePlan()});updatePlan();$('plan-preview').addEventListener('click',()=>{$('plan-list').textContent=[...plan].map(i=>destinations[i].name).join('، ');$('plan-form').reset();$('plan-result').textContent='';$('plan-error').hidden=true;$('plan-howlong').removeAttribute('aria-invalid');$('plan-dialog').showModal()});$('plan-close').addEventListener('click',()=>$('plan-dialog').close());$('plan-form').addEventListener('submit',e=>{e.preventDefault();const f=$('plan-howlong');if(!f.value){f.setAttribute('aria-invalid','true');$('plan-error').hidden=false;f.focus();return;}f.setAttribute('aria-invalid','false');$('plan-error').hidden=true;$('plan-result').textContent='تمت المعاينة محليًا. لم يتم الحجز.'});$('plan-howlong').addEventListener('change',()=>{$('plan-howlong').removeAttribute('aria-invalid');$('plan-error').hidden=true;$('plan-result').textContent='' });
-const products=[{title:'كوب من الطين.',img:'pottery',alt:'كوب خزفي يدوي داكن فوق صحن ترابي',desc:'سطح طبيعي وحواف ناعمة، وتكوين بسيط يترك للصورة أن تشرح الملمس.',price:78,name:'ترابي'},{title:'كوب صباحي.',img:'cup',alt:'كوب قهوة خزفي على صحن مزخرف',desc:'مظهر رقيق ودافئ للاستخدام اليومي. اختلاف الصورة يجعل الاختيار واضحًا من دون شرح طويل.',price:92,name:'هادئ'}];let current=0,qty=1,cart=[0,0];function setQty(v){qty=Math.min(9,Math.max(1,v));$('quantity').value=qty;$('qty-minus').disabled=qty===1;$('qty-plus').disabled=qty===9}setQty(1);all('.finish').forEach(b=>b.addEventListener('click',()=>{current=Number(b.dataset.product);const p=products[current];pressed(all('.finish'),b);$('product-title').textContent=p.title;$('product-image').src=`assets/${p.img}.webp`;$('product-image').alt=p.alt;const dims=[[1200,675],[669,1050]][current];$('product-image').width=dims[0];$('product-image').height=dims[1];const credits=[['Max Tcvetkov','https://unsplash.com/photos/handmade-ceramic-cup-and-saucer-gE9NCV_Rths'],['Amr Taha','https://unsplash.com/photos/white-ceramic-cup-on-white-ceramic-saucer-iyr0Xp70oEM']];$('product-credit').textContent=credits[current][0]+' · Unsplash ↗';$('product-credit').href=credits[current][1];$('product-desc').textContent=p.desc;$('product-price').textContent=p.price;setQty(1);$('cart-status').textContent=''}));$('qty-minus').addEventListener('click',()=>setQty(qty-1));$('qty-plus').addEventListener('click',()=>setQty(qty+1));function renderCart(){const total=cart.reduce((a,v)=>a+v,0);$('cart-count').textContent=total;$('cart-open').setAttribute('aria-label',`فتح السلة، ${total} منتجات`);const rows=$('cart-rows');rows.replaceChildren();if(!total){rows.textContent='السلة فارغة.'}else products.forEach((p,i)=>{if(cart[i]){let line=document.createElement('div');line.className='cart-line';const one=document.createElement('span'),two=document.createElement('b');one.textContent=`${p.name} × ${cart[i]}`;two.textContent=`${p.price*cart[i]} ريال`;line.append(one,two);rows.append(line)}});$('cart-total').textContent=`المجموع: ${products.reduce((a,p,i)=>a+p.price*cart[i],0)} ريال`;$('cart-clear').disabled=!total}renderCart();$('cart-add').addEventListener('click',()=>{cart[current]+=qty;renderCart();$('cart-status').textContent=`أضيف ${qty} إلى السلة التجريبية.`});$('cart-open').addEventListener('click',()=>{$('cart-dialog').showModal()});$('cart-close').addEventListener('click',()=>$('cart-dialog').close());$('cart-clear').addEventListener('click',()=>{cart=[0,0];renderCart();$('cart-status').textContent='السلة فارغة.'});
-const periods={week:{visits:32,remaining:13,ratio:'71%',growth:'+8',bars:[4,3,6,4,5,3,7]},month:{visits:126,remaining:54,ratio:'70%',growth:'+26',bars:[12,15,20,17,19,19,24]}};let period='week',lang='ar';function renderPeriod(){const d=periods[period];$('metric-visits').textContent=d.visits;$('metric-remain').textContent=d.remaining;$('metric-ratio').textContent=d.ratio;$('metric-growth').textContent=d.growth;const max=Math.max(...d.bars);all('.bar-col span').forEach((b,i)=>b.style.setProperty('--v',`${Math.round(d.bars[i]/max*100)}%`));$('bars').setAttribute('aria-label',`${lang==='ar'?'الزيارات':'Visits'}: ${d.bars.join(', ')}`)}all('.period').forEach(b=>b.addEventListener('click',()=>{period=b.dataset.period;pressed(all('.period'),b);renderPeriod()}));function setLang(l){lang=l;$('work-frame').dir=l==='ar'?'rtl':'ltr';$('work-frame').lang=l;$('work-brand').textContent=l==='ar'?'موجز':'Brief';all('[data-ar][data-en]').forEach(e=>e.textContent=e.dataset[l]);$('lang-ar').setAttribute('aria-pressed',String(l==='ar'));$('lang-en').setAttribute('aria-pressed',String(l==='en'));renderPeriod()}$('lang-ar').addEventListener('click',()=>setLang('ar'));$('lang-en').addEventListener('click',()=>setLang('en'));renderPeriod();
+const destinations=[{img:'arch',alt:'صخرة طبيعية على شكل قوس في العلا',location:'العلا · تضاريس طبيعية',title:'وقتٌ للصمت.',desc:'مساحة مفتوحة بين صخور العلا. مسار تجريبي يضع المشهد الطبيعي في المقدمة ويُبقي الخطوة التالية قريبة.',duration:'مسار قصير',kind:'طبيعة',name:'بين الصخور'},{img:'hero',alt:'مبانٍ طينية أمام جبال العلا',location:'العلا · عمارة طينية',title:'حكايات من الطين.',desc:'تتغير الواجهة عندما تصبح التفاصيل المعمارية هي القصة. لون الصورة يؤطر التجربة دون زخرفة إضافية.',duration:'جولة مشي',kind:'عمارة',name:'طين وحكايات'},{img:'rocks',alt:'وادٍ صخري وأرض متشققة تحت السماء الزرقاء',location:'العلا · الوادي',title:'للرحابة معناها.',desc:'مشهد واسع وخطوات قليلة. النص لا ينافس الأفق والإجراء يبقى في المكان نفسه.',duration:'مسار مفتوح',kind:'مشي',name:'رحابة الوادي'}];let selected=0;const plan=new Set();function updatePlan(){let added=plan.has(selected);$('plan-add').textContent=added?'أُضيف للمسار ✓':'أضف للمسار ＋';$('plan-add').setAttribute('aria-pressed',String(added));$('plan-status').textContent=plan.size?`المسار التجريبي: ${plan.size} ${plan.size===1?'محطة':'محطات'}.`:'';$('plan-preview').hidden=!plan.size}all('.travel-tab').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.dest);const d=destinations[selected];pressed(all('.travel-tab'),b);$('travel-image').src=`assets/${d.img}.webp`;$('travel-image').alt=d.alt;const dims=[[1600,884],[1600,1067],[1467,1100]][selected];$('travel-image').width=dims[0];$('travel-image').height=dims[1];const credits=[['Samina Musharraf','https://unsplash.com/photos/sandstone-arch-in-alula-l7gAwgaX_6E'],['Ameer Albahouth','https://unsplash.com/photos/traditional-desert-architecture-with-a-large-rocky-mountain-backdrop-DSlNiNzo2jw'],['M K','https://unsplash.com/photos/E7dXqlqma34']];$('travel-credit').textContent=credits[selected][0]+' · Unsplash ↗︎';$('travel-credit').href=credits[selected][1];['location','title','desc','duration','kind'].forEach(k=>$('travel-'+k).textContent=d[k]);$('travel-count').textContent=`0${selected+1} — 03`;updatePlan()}));$('plan-add').addEventListener('click',()=>{if(plan.has(selected))plan.delete(selected);else plan.add(selected);updatePlan()});updatePlan();$('plan-preview').addEventListener('click',()=>{$('plan-list').textContent=[...plan].map(i=>destinations[i].name).join('، ');$('plan-form').reset();$('plan-result').textContent='';$('plan-error').hidden=true;$('plan-howlong').removeAttribute('aria-invalid');$('plan-dialog').showModal()});$('plan-close').addEventListener('click',()=>$('plan-dialog').close());$('plan-form').addEventListener('submit',e=>{e.preventDefault();const f=$('plan-howlong');if(!f.value){f.setAttribute('aria-invalid','true');$('plan-error').hidden=false;f.focus();return;}f.setAttribute('aria-invalid','false');$('plan-error').hidden=true;$('plan-result').textContent='تمت المعاينة محليًا. لم يتم الحجز.'});$('plan-howlong').addEventListener('change',()=>{$('plan-howlong').removeAttribute('aria-invalid');$('plan-error').hidden=true;$('plan-result').textContent='' });
+function animatePhoto(el){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof el.animate==='function'){el.getAnimations().forEach(a=>a.cancel());el.animate([{opacity:.55,transform:'scale(1.025)'},{opacity:1,transform:'scale(1)'}],{duration:360,easing:'cubic-bezier(.22,.72,.29,1)'});}}
+all('.travel-tab').forEach(b=>b.addEventListener('click',()=>animatePhoto($('travel-image'))));
+const products=[{title:'كوب الصباح.',img:'pottery',alt:'كوب خزفي أبيض منفرد على خلفية بيضاء',desc:'أبيض بتفاصيل قليلة. مقبض واضح، وشكل هادئ يترك للصورة أن تشرح المنتج.',price:78,name:'أبيض'},{title:'كوب من الطين.',img:'cup',alt:'كوب خزفي بني مرقط مع طبق فخاري وإبريق',desc:'ملمس ترابي مرقط، وصحن متناسق، مع إضاءة جانبية تُبرز تفاصيل الخامة.',price:92,name:'ترابي'}];let current=0,qty=1,cart=[0,0];function setQty(v){qty=Math.min(9,Math.max(1,v));$('quantity').value=qty;$('qty-minus').disabled=qty===1;$('qty-plus').disabled=qty===9}setQty(1);all('.finish').forEach(b=>b.addEventListener('click',()=>{current=Number(b.dataset.product);const p=products[current];pressed(all('.finish'),b);$('product-title').textContent=p.title;$('product-image').src=`assets/${p.img}.webp`;$('product-image').alt=p.alt;const dims=[[1300,867],[1100,1649]][current];$('product-image').width=dims[0];$('product-image').height=dims[1];$('product-index').textContent='00'+(current+1)+' / 002';document.querySelector('.store-photo').dataset.product=current;animatePhoto($('product-image'));const credits=[['Brunxs','https://unsplash.com/photos/white-mug-against-white-background-ORo_hNxd4Ks'],['Jocelyn Morales','https://unsplash.com/photos/brown-ceramic-cup-on-white-ceramic-saucer-85u5oGSBJ1s']];$('product-credit').textContent=credits[current][0]+' · Unsplash ↗︎';$('product-credit').href=credits[current][1];$('product-desc').textContent=p.desc;$('product-price').textContent=p.price;setQty(1);$('cart-status').textContent=''}));$('qty-minus').addEventListener('click',()=>setQty(qty-1));$('qty-plus').addEventListener('click',()=>setQty(qty+1));function renderCart(){const total=cart.reduce((a,v)=>a+v,0);$('cart-count').textContent=total;$('cart-open').setAttribute('aria-label',`فتح السلة، ${total} منتجات`);const rows=$('cart-rows');rows.replaceChildren();if(!total){rows.textContent='السلة فارغة.'}else products.forEach((p,i)=>{if(cart[i]){let line=document.createElement('div');line.className='cart-line';const one=document.createElement('span'),two=document.createElement('b');one.textContent=`${p.name} × ${cart[i]}`;two.textContent=`${p.price*cart[i]} ريال`;line.append(one,two);rows.append(line)}});$('cart-total').textContent=`المجموع: ${products.reduce((a,p,i)=>a+p.price*cart[i],0)} ريال`;$('cart-clear').disabled=!total}renderCart();$('cart-add').addEventListener('click',()=>{cart[current]+=qty;renderCart();$('cart-status').textContent=`أضيف ${qty} إلى السلة التجريبية.`});$('cart-open').addEventListener('click',()=>{$('cart-dialog').showModal()});$('cart-close').addEventListener('click',()=>$('cart-dialog').close());$('cart-clear').addEventListener('click',()=>{cart=[0,0];renderCart();$('cart-status').textContent='السلة فارغة.'});
+const periods={week:{visits:32,remaining:13,ratio:'71%',growth:'+8',bars:[4,3,6,4,5,3,7]},month:{visits:126,remaining:54,ratio:'70%',growth:'+26',bars:[12,15,20,17,19,19,24]}};let period='week',lang='ar',visitDone=false;function renderPeriod(){
+const d=periods[period],add=visitDone?1:0,visits=d.visits+add,remaining=d.remaining-add,ratio=Math.round(visits/(visits+remaining)*100),series=d.bars.map((v,i)=>v+(i===6?add:0)),max=Math.max(...series);
+$('metric-visits').textContent=visits;$('metric-remain').textContent=remaining;$('metric-target').textContent=visits+remaining;$('ring-ratio').textContent=ratio+'%';$('ring-fill').setAttribute('stroke-dasharray',ratio+' 100');$('metric-growth').textContent='+'+(Number(d.growth.replace('+',''))+add);
+$('chart-max').textContent=max;$('chart-mid').textContent=(max/2).toFixed(1).replace(/\.0$/,'');all('.bar-col span').forEach((bar,i)=>{bar.style.setProperty('--v',Math.round(series[i]/max*100)+'%');bar.parentElement.title=series[i]+(lang==='ar'?' زيارة':' visits')});
+const labels=period==='week'?(lang==='ar'?['س','ح','ن','ث','ر','خ','ج']:['Sa','Su','Mo','Tu','We','Th','Fr']):['1–4','5–8','9–12','13–16','17–20','21–24','25–30'];all('#bar-labels span').forEach((el,i)=>el.textContent=labels[i]);
+$('bars').setAttribute('aria-label',(lang==='ar'?'الزيارات':'Visits')+': '+series.join(', '));$('visit-action-label').textContent=visitDone?(lang==='ar'?'تراجع عن التسجيل':'Undo visit'):(lang==='ar'?'سجّل الزيارة':'Log visit');$('visit-action').setAttribute('aria-pressed',String(visitDone));$('next-heading').textContent=visitDone?(lang==='ar'?'زيارة مسجّلة':'Visit logged'):(lang==='ar'?'وجهتك التالية':'Next stop');$('next-row-status').textContent=visitDone?(lang==='ar'?'تمت':'Done'):(lang==='ar'?'موعد قادم':'Upcoming');$('next-row-status').className=visitDone?'done':'pending';document.querySelector('.field-next').classList.toggle('is-done',visitDone);
+document.querySelector('.next-number').textContent=String(remaining).padStart(2,'0')+(lang==='ar'?' متبقية':' left');
+} $('visit-action').addEventListener('click',()=>{visitDone=!visitDone;renderPeriod();$('visit-status').textContent=lang==='ar'?(visitDone?'تم تسجيل الزيارة التجريبية.':'تم التراجع عن التسجيل.'):(visitDone?'Demo visit logged.':'Demo visit undone.');});all('.period').forEach(b=>b.addEventListener('click',()=>{period=b.dataset.period;pressed(all('.period'),b);renderPeriod()}));function setLang(l){lang=l;$('work-frame').dir=l==='ar'?'rtl':'ltr';$('work-frame').lang=l;$('work-brand').textContent=l==='ar'?'موجز':'Brief';all('[data-ar][data-en]').forEach(e=>e.textContent=e.dataset[l]);$('lang-ar').setAttribute('aria-pressed',String(l==='ar'));$('lang-en').setAttribute('aria-pressed',String(l==='en'));renderPeriod()}$('lang-ar').addEventListener('click',()=>setLang('ar'));$('lang-en').addEventListener('click',()=>setLang('en'));renderPeriod();
 all('.tone').forEach(b=>b.addEventListener('click',()=>{document.documentElement.dataset.tone=b.dataset.tone;pressed(all('.tone'),b);$('tone-status').textContent='النبرة: '+b.textContent.trim()}));
+const sections=all('main section[id]').filter(x=>['travel','shop','dashboard','references'].includes(x.id));const navObserver=new IntersectionObserver(entries=>{const hit=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!hit)return;all('.nav-links a').forEach(a=>{if(a.getAttribute('href')==='#'+hit.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});},{rootMargin:'-10% 0px -60% 0px'});sections.forEach(e=>navObserver.observe(e));
 const sources=[['grid-mado.jpg','Mado','إيقاع الصفوف ومحاذاتها','https://lively-plans-496995.framer.app/destinations'],['type-mado.jpg','Mado','تباين الخط والوزن','https://lively-plans-496995.framer.app/destinations'],['color-vantiss.jpg','Vantiss','أولوية خطة واحدة لا اللون','https://vantiss.framer.website/#pricing'],['images-studioilse.jpg','Studioilse','الصورة تحكي قصة المكان','https://www.studioilse.com/'],['motion-before.jpg','Tripmate','حالة القائمة قبل الفتح','https://tripmate-travel.framer.website/'],['motion-after.jpg','Tripmate','حالة القائمة بعد الفتح','https://tripmate-travel.framer.website/'],['form-tripmate.jpg','Tripmate / Contact','تسميات الحقول خارجها','https://tripmate-travel.framer.website/contact'],['rtl-saudi.jpg','Visit Saudi','اتجاه الرأس العربي','https://www.visitsaudi.com/ar'],['foldex-layout.jpg','Foldex','تكوين غير متماثل','https://foldex.framer.website/'],['ableton-layout.jpg','Ableton','فصل صورتين/رسالتين','https://www.ableton.com/en/'],['rijks-hero.jpg','Rijksmuseum','هوية كبيرة وإجراء واضح','https://www.rijksmuseum.nl/en'],['arket-nav.jpg','ARKET','تنقل متجر وصورة منتج','https://www.arket.com/']];
 for(const [file,name,detail,url] of sources){const card=document.createElement('article');card.className='source-card';const btn=document.createElement('button');btn.className='source-image';btn.type='button';btn.setAttribute('aria-label',`تكبير ${name}: ${detail}`);const img=document.createElement('img');img.src=`evidence/${file}`;img.alt=`مقتطف من ${name}: ${detail}`;img.loading='lazy';btn.append(img);btn.addEventListener('click',()=>{$('dialog-title').textContent=name;$('dialog-image').src=img.src;$('dialog-image').alt=img.alt;$('dialog-detail').textContent=detail;$('dialog-link').href=url;$('source-dialog').showModal()});const info=document.createElement('div');info.className='source-info';const text=document.createElement('div'),title=document.createElement('strong'),subtitle=document.createElement('small');title.textContent=name;title.dir='ltr';subtitle.textContent=detail;text.append(title,subtitle);const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='↗';a.setAttribute('aria-label',`فتح الموقع الأصلي ${name}`);info.append(text,a);card.append(btn,info);$('gallery').append(card)}$('source-close').addEventListener('click',()=>$('source-dialog').close());
 
 // Every visible dimension is drawn from live element geometry, not preset labels.
 const lensSpecs=[
- {root:'#lens-hero',items:[['.hero-photo','الصورة','box'],['.hero-aside h2','العنوان','type'],['.hero-aside a','الإجراء','action']]},
+ {root:'#lens-hero',items:[['.hero-photo','الصورة','box'],['.hero-title','العنوان','type'],['.hero-aside a','الإجراء','action']]},
  {root:'#lens-travel',items:[['.travel-photo','الصورة','box'],['#travel-title','العنوان','type'],['#travel-desc','النص','type'],['#plan-add','الإجراء','action']],gaps:[['#travel-title','#travel-desc','الفاصل']]},
  {root:'#lens-store',items:[['.store-photo','الصورة','box'],['#product-title','العنوان','type'],['.finish-options','الخيارات','box'],['#cart-add','الإجراء','action']],gaps:[['#product-title','.price','الفاصل']]},
  {root:'#work-frame',items:[['.work-metrics','المؤشرات','box'],['.work-head h3','العنوان','type'],['.chart','الرسم','box'],['.work-controls','التحكم','action']],gaps:[['.chart','.visits','الفاصل']]}

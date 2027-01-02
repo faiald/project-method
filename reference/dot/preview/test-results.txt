@@ -407,7 +407,7 @@ Small interactive targets []
     "menu and anchor",
     "trip switch + add/remove + form invalid/focus and valid confirmation",
     "store product/quantity/cart total/clear",
-    "dashboard period/RTL-LTR",
+    "dashboard next visit/undo, live ring/metrics and chart scale/period/RTL-LTR",
     "three palettes",
     "reduced motion",
     "12 reference images",
@@ -415,3 +415,6 @@ Small interactive targets []
     "no external requests"
   ]
 }
+
+Motion and screenshot verification:
+{"imageChangeAnimationMs":[360],"reducedMotionAnimationCount":0,"previewFiles":12}
