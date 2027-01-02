@@ -35,7 +35,7 @@ const views = [
 
 // حالات نصورها على الجوال والكمبيوتر
 const states = [
-  { n: 'specs', sel: '#specs-btn' },
+  { n: 'specs', sel: ['#opts-btn', '#specs-btn', '.sheet-head .icon-btn'] },
   { n: 'options', sel: '#opts-btn' },
   { n: 'menu', sel: '#menu-btn', touchOnly: true },
   { n: 'night', q: '?palette=night&accent=clay&type=kufi&radius=none' },
@@ -105,7 +105,7 @@ for (const v of views) {
     await sp.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await sp.goto(url + (s.q || ''), { waitUntil: 'networkidle0', timeout: 45000 });
     await sp.evaluate(() => document.fonts.ready);
-    if (s.sel) await sp.click(s.sel);
+    for (const sel of [].concat(s.sel || [])) { await sp.click(sel); await new Promise(res => setTimeout(res, 150)); }
     await new Promise(res => setTimeout(res, 400));
     const sw = await sp.evaluate(() => document.documentElement.scrollWidth);
     if (sw > v.w) failed = true;

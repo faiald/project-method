@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-palette="paper" data-accent="green" data-type="plex" data-radius="soft">
+<html lang="ar" dir="rtl" data-palette="paper" data-accent="green" data-type="markazi" data-radius="none">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,15 @@
 <meta name="description" content="متجر خيالي مبني بالكامل على مرجع التصميم Duet: الخطوط والمسافات والألوان والأزرار والحركة والجوال و RTL، مع وضع يكشف القياسات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Markazi+Text:wght@400..600&display=swap">
 <link rel="stylesheet" href="tokens.css">
+<script>
+  // يخفي الواجهة قبل أول رسم عشان تدخل بحركة. لو السكربت الكبير تعطل، ترجع تبان بعد 3.5 ثانية
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('intro');
+    setTimeout(function () { document.documentElement.classList.remove('intro'); }, 3500);
+  }
+</script>
 <style>
 html[data-motion="reduce"] { --dur-micro: 0ms; --dur-ui: 0ms; --dur-reveal: 0ms; --stagger: 0ms; --reveal-shift: 0px; }
 
@@ -33,21 +40,6 @@ button { font: inherit; color: inherit; }
 .i { width: 20px; height: 20px; flex: none; }
 .i-dir { transform: scaleX(var(--dir-flip, 1)); }
 .wrap { max-width: calc(var(--content-max) + 2 * var(--page-margin)); margin-inline: auto; padding-inline: var(--page-margin); }
-
-/* ===== شريط المرجع ===== */
-.refbar { background: var(--ink); color: var(--bg); font-size: var(--fs-small); }
-.refbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 48px; }
-.refbar p { min-width: 0; }
-.refbar .show-s { display: none; }
-.refbar-actions { display: flex; align-items: center; gap: var(--s-2); flex: none; }
-.refbar button {
-  display: inline-flex; align-items: center; gap: var(--s-2); min-height: 36px; padding-inline: var(--s-3);
-  background: transparent; color: var(--bg); border: var(--hairline) solid color-mix(in srgb, var(--bg) 35%, transparent);
-  border-radius: var(--r-control); cursor: pointer; font-size: var(--fs-small);
-}
-.refbar button[aria-pressed="true"] { background: var(--bg); color: var(--ink); }
-.refbar button:focus-visible { outline-color: var(--bg); }
-@media (max-width: 720px) { .refbar .hide-s { display: none; } .refbar .show-s { display: inline; } }
 
 /* ===== الأزرار ===== */
 .btn {
@@ -74,7 +66,7 @@ button { font: inherit; color: inherit; }
 /* ===== الهيدر ===== */
 .site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: var(--hairline) solid var(--line); }
 .site-head > .wrap { display: flex; align-items: center; gap: var(--s-5); min-height: var(--header-h); }
-.logo { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: var(--fw-strong); font-size: 20px; text-decoration: none; }
+.logo { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-head); font-weight: var(--fw-head); font-size: 26px; line-height: 1; text-decoration: none; }
 .logo svg { width: 26px; height: 26px; }
 .nav { display: flex; gap: var(--s-5); margin-inline-start: var(--s-5); }
 .nav a { text-decoration: none; color: var(--ink-2); font-size: 15px; padding-block: var(--s-2); }
@@ -87,6 +79,9 @@ button { font: inherit; color: inherit; }
 .head-btn { border-color: transparent; }
 .head-btn:hover { background: var(--sunken); }
 .menu-btn { display: none; }
+.ref-btn { color: var(--ink-2); font-weight: 500; }
+.ref-btn:hover { color: var(--ink); }
+@media (max-width: 860px) { .ref-btn span { display: none; } .ref-btn { padding-inline: var(--s-3); } }
 @media (max-width: 860px) {
   .nav { display: none; }
   .menu-btn { display: inline-flex; }
@@ -97,27 +92,33 @@ button { font: inherit; color: inherit; }
 .mobile-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; text-decoration: none; font-size: 18px; border-bottom: var(--hairline) solid var(--line); }
 .mobile-nav li:last-child a { border-bottom: 0; }
 
-/* ===== الواجهة ===== */
-.hero { padding-block: var(--s-8) var(--s-8); }
-.hero-grid { display: grid; gap: var(--s-7); align-items: center; }
-@media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--s-8); } }
-.eyebrow { color: var(--ink-2); font-size: var(--fs-small); }
-.hero h1 {
-  font-family: var(--font-head); font-size: var(--fs-display); line-height: var(--lh-display);
-  letter-spacing: var(--track-display); font-weight: var(--fw-strong); margin-block: var(--s-4) var(--s-5);
+/* ===== الواجهة: صورة تمتد لطرف الشاشة وعنوان كبير ===== */
+.hero { border-bottom: var(--hairline) solid var(--line); }
+.hero-grid { display: grid; grid-template-areas: "text" "stage" "facts"; }
+.hero-text, .hero-facts { padding-inline: var(--page-margin); }
+.hero-text { grid-area: text; display: flex; flex-direction: column; gap: var(--s-6); padding-block: var(--s-7) var(--s-6); }
+.eyebrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-4); color: var(--ink-2); font-size: var(--fs-small); }
+.hero-title {
+  font-family: var(--font-head); font-size: var(--fs-hero); line-height: var(--lh-hero);
+  letter-spacing: var(--track-display); font-weight: var(--fw-head);
 }
-.hero .lead { font-size: var(--fs-body-l); color: var(--ink-2); max-width: 40ch; }
+.hero-title .ln { display: block; overflow: hidden; padding-block: 0.08em; margin-block: -0.08em; }
+.hero-title .ln > span { display: inline-block; }
+.hero .lead { font-size: var(--fs-body-l); color: var(--ink-2); max-width: 38ch; margin-top: var(--s-5); }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-6); }
 
+.stage { grid-area: stage; position: relative; margin: 0; background: var(--sunken); display: grid; }
 [data-palette="night"] .stage, [data-palette="night"] .product-media { background: var(--surface); }
-.stage { position: relative; border-radius: var(--r-media); overflow: hidden; background: var(--sunken); display: grid; }
-.stage-photo { position: relative; aspect-ratio: 4 / 5; max-height: min(62vh, 680px); width: 100%; }
+.stage-photo { position: relative; aspect-ratio: 4 / 5; max-height: 78svh; width: 100%; overflow: hidden; }
 .stage-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: opacity var(--dur-ui) var(--ease-in-out); }
 .stage-photo img.is-out { opacity: 0; }
-.stage-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3);
-  padding: var(--s-4) var(--s-5); border-top: var(--hairline) solid var(--line);
+/* بطاقة القطعة: مثل بطاقة المعرض جنب القطعة */
+.label {
+  display: grid; gap: var(--s-3); padding: var(--s-4) var(--page-margin) var(--s-5);
+  background: var(--bg); border-top: var(--hairline) solid var(--line);
 }
+.label-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+.label-no { color: var(--ink-2); font-size: var(--fs-label); }
 .glaze-name { font-weight: var(--fw-strong); }
 .glaze-name small { display: block; font-weight: 400; color: var(--ink-2); font-size: var(--fs-small); }
 .glazes { display: flex; flex-wrap: wrap; gap: var(--s-2); border: 0; padding: 0; margin: 0; }
@@ -133,25 +134,53 @@ button { font: inherit; color: inherit; }
 .glazes input:checked + span { border-color: var(--ink); color: var(--ink); }
 .glazes input:focus-visible + span { outline: var(--focus-w) solid var(--ink); outline-offset: var(--focus-offset); }
 @media (pointer: coarse) { .glazes span { min-height: 44px; } }
-@media (max-width: 560px) { .stage-bar { display: grid; padding-inline: var(--s-4); } }
 
-/* ===== الأرقام ===== */
-.facts { border-block: var(--hairline) solid var(--line); }
-.facts ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.facts li { padding: var(--s-5) 0; display: grid; gap: var(--s-1); }
-.facts li + li { border-inline-start: var(--hairline) solid var(--line); padding-inline-start: var(--s-5); }
-.facts strong { font-size: var(--fs-h3); line-height: 1.1; font-weight: var(--fw-strong); }
-.facts span { color: var(--ink-2); font-size: var(--fs-small); }
-@media (max-width: 640px) {
-  .facts ul { grid-template-columns: 1fr; }
-  .facts li + li { border-inline-start: 0; padding-inline-start: 0; border-top: var(--hairline) solid var(--line); }
-  .facts li { grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; gap: var(--s-4); padding-block: var(--s-4); }
+.hero-facts { grid-area: facts; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--hairline) solid var(--line); }
+.hero-facts li { display: grid; gap: 2px; align-content: start; padding-block: var(--s-4) var(--s-5); }
+.hero-facts li + li { border-inline-start: var(--hairline) solid var(--line); padding-inline-start: var(--s-4); }
+.hero-facts li:not(:last-child) { padding-inline-end: var(--s-3); }
+.hero-facts strong { font-family: var(--font-head); font-size: var(--fs-h3); line-height: 1.1; font-weight: var(--fw-head); }
+.hero-facts span { color: var(--ink-2); font-size: var(--fs-small); line-height: var(--lh-label); }
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "text stage" "facts stage";
+    min-height: clamp(640px, calc(100svh - var(--header-h)), 960px);
+  }
+  .hero-text, .hero-facts {
+    padding-inline-start: max(var(--page-margin), calc((100vw - var(--content-max)) / 2));
+    padding-inline-end: var(--s-8);
+  }
+  .hero-text { justify-content: space-between; padding-block: var(--s-7) var(--s-7); }
+  .stage { border-inline-start: var(--hairline) solid var(--line); grid-template-rows: minmax(0, 1fr); }
+  .stage-photo { aspect-ratio: auto; max-height: none; height: 100%; }
+  .label {
+    position: absolute; inset-block-end: 0; inset-inline-start: 0; width: min(360px, 80%);
+    padding: var(--s-5); border-top: 0; border-inline-end: var(--hairline) solid var(--line);
+  }
 }
+@media (max-width: 959px) {
+  .stage-photo img { object-position: 50% 66%; }
+  .hero-text { gap: var(--s-5); padding-block: var(--s-5) var(--s-6); }
+  .hero .lead { margin-top: var(--s-4); }
+  .hero-cta { margin-top: var(--s-5); }
+}
+@media (max-width: 420px) { .hero-facts li + li { padding-inline-start: var(--s-3); } }
+
+/* حركة الدخول: العنوان يطلع سطر سطر والصورة تستقر. مرة وحدة، وما تشتغل مع تقليل الحركة */
+.intro .hero-title .ln > span { transform: translateY(130%); }
+.intro .stage-photo img { opacity: 0; transform: scale(1.04); }
+.intro .hero .lead, .intro .hero-cta, .intro .eyebrow, .intro .label, .intro .hero-facts { opacity: 0; }
+.intro.go .hero-title .ln > span { transform: none; transition: transform 900ms var(--ease-out); transition-delay: calc(var(--l, 0) * 110ms); }
+.intro.go .stage-photo img { opacity: 1; transform: none; transition: opacity 700ms var(--ease-out), transform 1400ms var(--ease-out); }
+.intro.go .hero .lead, .intro.go .hero-cta, .intro.go .eyebrow, .intro.go .label, .intro.go .hero-facts { opacity: 1; transition: opacity 600ms var(--ease-out) 420ms; }
 
 /* ===== الأقسام ===== */
 .section { padding-top: var(--section-gap); }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-4) var(--s-6); margin-bottom: var(--s-6); }
-.h2 { font-family: var(--font-head); font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: var(--track-heading); font-weight: var(--fw-strong); }
+.h2 { font-family: var(--font-head); font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: var(--track-heading); font-weight: var(--fw-head); }
 .section-head p { color: var(--ink-2); max-width: 46ch; margin-top: var(--s-3); }
 
 /* ===== المتجر ===== */
@@ -164,26 +193,34 @@ button { font: inherit; color: inherit; }
 .chip:hover { border-color: var(--field-border); color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 @media (pointer: coarse) { .chip { min-height: 44px; } }
-.products { display: grid; gap: var(--s-6) var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: var(--hairline) solid var(--line); border-inline-end: var(--hairline) solid var(--line); }
 @media (min-width: 900px) { .products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.product { display: grid; gap: var(--s-3); align-content: start; }
+.product { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-4) var(--s-4) var(--s-5); border-inline-start: var(--hairline) solid var(--line); }
+@media (max-width: 899px) { .product:nth-child(n+3) { border-top: var(--hairline) solid var(--line); } }
+@media (max-width: 480px) { .product { padding-inline: var(--s-3); } }
 .product[hidden] { display: none; }
 .product-media { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-media); background: var(--sunken); overflow: hidden; }
-.product-media img { width: 100%; height: 100%; object-fit: cover; }
-.tag { z-index: 1; }
-.tag { position: absolute; inset-block-start: var(--s-3); inset-inline-start: var(--s-3); padding: 2px var(--s-2); border-radius: var(--r-control); background: var(--surface); font-size: 12px; }
-.product h3 { font-size: var(--fs-body); font-weight: var(--fw-strong); line-height: 1.4; }
+.product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.product:hover .product-media img { transform: scale(1.025); }
+.tag { position: absolute; z-index: 1; inset-block-start: var(--s-3); inset-inline-start: var(--s-3); padding: 2px var(--s-2); border-radius: var(--r-control); background: var(--surface); font-size: 12px; }
+.plabel { display: grid; gap: 2px; }
+.pno { color: var(--ink-2); font-size: var(--fs-label); }
+.product h3 { font-family: var(--font-head); font-size: var(--fs-h5); font-weight: var(--fw-head); line-height: 1.3; }
 .product .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s-3); color: var(--ink-2); font-size: var(--fs-small); }
 .product .price { color: var(--ink); font-weight: 500; }
 .product .btn { justify-self: start; }
 
 /* ===== القصة ===== */
-.story { display: grid; gap: var(--s-7); }
-@media (min-width: 960px) { .story { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); } }
-.story blockquote p { font-family: var(--font-head); font-size: var(--fs-h3); line-height: var(--lh-heading); font-weight: var(--fw-strong); max-width: 18ch; }
+.story { display: grid; gap: var(--s-7); grid-template-areas: "quote" "photo" "steps"; }
+.story-side { grid-area: quote; } .story-photo { grid-area: photo; } .story .steps { grid-area: steps; }
+@media (min-width: 960px) {
+  .story { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: "quote photo" "steps photo"; gap: var(--s-7) var(--s-8); }
+  .story .steps { align-self: end; }
+}
+.story blockquote p { font-family: var(--font-head); font-size: var(--fs-h1); line-height: var(--lh-heading); font-weight: var(--fw-head); max-width: 16ch; }
 .story blockquote footer { margin-top: var(--s-4); font-size: var(--fs-small); color: var(--ink-2); }
 .story-side { display: grid; gap: var(--s-6); align-content: start; }
-.story-photo { margin: 0; border-radius: var(--r-media); overflow: hidden; background: var(--sunken); aspect-ratio: 4 / 5; max-width: 460px; }
+.story-photo { margin: 0; border-radius: var(--r-media); overflow: hidden; background: var(--sunken); aspect-ratio: 4 / 5; }
 .story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
 .credit { font-size: 12px; color: var(--ink-2); margin-top: var(--s-2); }
 .credit a { color: inherit; }
@@ -197,7 +234,7 @@ button { font: inherit; color: inherit; }
 .book { display: grid; gap: var(--s-6); }
 @media (min-width: 960px) { .book { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: start; } }
 .offer { display: grid; gap: var(--s-5); }
-.price-big { font-size: var(--fs-h1); line-height: 1; font-weight: var(--fw-strong); }
+.price-big { font-family: var(--font-head); font-size: var(--fs-h1); line-height: 1; font-weight: var(--fw-head); }
 .price-big small { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); margin-inline-start: var(--s-2); }
 .offer ul { display: grid; gap: var(--s-3); }
 .offer li { display: flex; gap: var(--s-3); align-items: flex-start; color: var(--ink-2); }
@@ -258,7 +295,14 @@ button { font: inherit; color: inherit; }
 .foot-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-7); padding-top: var(--s-5); border-top: var(--hairline) solid var(--line); color: var(--ink-2); font-size: var(--fs-small); }
 
 /* ===== المرجع ورا الصفحة ===== */
-.system { background: var(--sunken); padding-block: var(--section-gap); }
+.system { background: var(--sunken); }
+.system > summary { list-style: none; cursor: pointer; }
+.system > summary::-webkit-details-marker { display: none; }
+.system > summary .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 64px; font-size: var(--fs-small); color: var(--ink-2); }
+.system > summary .i { transition: rotate var(--dur-ui) var(--ease-in-out); }
+.system[open] > summary .i { rotate: 45deg; }
+.system > summary:focus-visible { outline-offset: -4px; }
+.system-body { padding-block: var(--s-6) var(--section-gap); }
 .system .intro { color: var(--ink-2); max-width: 56ch; margin-top: var(--s-3); }
 .sys-grid { display: grid; gap: var(--s-5); margin-top: var(--s-7); }
 @media (min-width: 960px) { .sys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -299,6 +343,8 @@ button { font: inherit; color: inherit; }
 }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); }
 .sheet-head h2 { font-size: var(--fs-h5); }
+.sheet-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); padding-bottom: var(--s-5); border-bottom: var(--hairline) solid var(--line); }
+#specs-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -10px; background: none; border: 0; border-radius: var(--r-control); cursor: pointer; }
 .opt { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
 .opt legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--fs-small); font-weight: var(--fw-strong); }
@@ -317,12 +363,15 @@ button { font: inherit; color: inherit; }
 /* ===== شكّل قطعتك ===== */
 .maker { display: grid; gap: var(--s-6); }
 @media (min-width: 960px) { .maker { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; } }
-.maker-stage { position: relative; border-radius: var(--r-media); background: var(--sunken); overflow: hidden; }
+.maker-stage { position: relative; border-radius: var(--r-media); overflow: hidden;
+  --wall: color-mix(in srgb, var(--sunken) 88%, var(--ink));
+  background: radial-gradient(120% 85% at 38% 8%, color-mix(in srgb, var(--surface) 70%, var(--sunken)) 0%, var(--sunken) 55%, var(--wall) 100%); }
 [data-palette="night"] .maker-stage { background: var(--surface); }
 .maker-stage svg { display: block; width: 100%; height: auto; max-height: min(70vh, 620px); margin-inline: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .maker-hint { position: absolute; inset-block-start: var(--s-4); inset-inline-start: var(--s-4); font-size: var(--fs-small); color: var(--ink-2); pointer-events: none; }
 .mk-body { transition: fill var(--dur-ui) var(--ease-in-out); }
-.mk-lines path { fill: none; stroke: #000; stroke-opacity: .05; stroke-width: 1; }
+.mk-lines path { fill: none; stroke: #000; stroke-opacity: .07; stroke-width: 1.2; }
+.mk-lines path:nth-child(3n) { stroke: #fff; stroke-opacity: .09; }
 .mk-guide { stroke: var(--ink-2); stroke-opacity: .35; stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
 .mk-h { cursor: grab; touch-action: none; outline: none; }
 .mk-h:active { cursor: grabbing; }
@@ -331,7 +380,8 @@ button { font: inherit; color: inherit; }
 .mk-h:hover .dot, .mk-h.is-drag .dot { r: 11; }
 .mk-h:focus-visible .ring { stroke: var(--ink); stroke-width: 2; fill: none; }
 .mk-h .ring { fill: none; stroke: transparent; }
-.mk-wheel { fill: color-mix(in srgb, var(--ink) 12%, transparent); }
+.mk-wheel-top { fill: url(#mk-wheel-g); }
+.mk-wheel-edge { fill: color-mix(in srgb, var(--ink) 26%, var(--sunken)); }
 .mk-spin { fill: var(--ink-2); opacity: 0; }
 .is-spinning .mk-spin { opacity: 1; }
 .maker-panel { display: grid; gap: var(--s-5); }
@@ -378,7 +428,7 @@ button { font: inherit; color: inherit; }
 .spec-margin.e { inset-inline-end: max(0px, calc((100vw - var(--content-max) - 2 * var(--page-margin)) / 2)); }
 /* ===== أهداف اللمس 44 على الجوال ===== */
 @media (pointer: coarse) {
-  .refbar button, .logo { min-height: 44px; }
+  .logo { min-height: 44px; }
   .check { min-height: 44px; align-items: center; }
   .check input { margin-top: 0; }
   .foot-grid ul { gap: 0; }
@@ -406,16 +456,6 @@ button { font: inherit; color: inherit; }
 <div class="spec-margin s" aria-hidden="true"></div>
 <div class="spec-margin e" aria-hidden="true"></div>
 
-<div class="refbar">
-  <div class="wrap">
-    <p><span class="show-s">مرجع Duet</span><span class="hide-s">عرض حي لمرجع Duet · متجر خيالي مبني على القواعد</span></p>
-    <div class="refbar-actions">
-      <button type="button" id="specs-btn" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-ruler"/></svg>القياسات</button>
-      <button type="button" id="opts-btn" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>الخيارات</button>
-    </div>
-  </div>
-</div>
-
 <header class="site-head">
   <div class="wrap" data-spec="header 64 · margin 20→80">
     <a class="logo" href="#top" aria-label="مدر، الرئيسية">
@@ -431,6 +471,7 @@ button { font: inherit; color: inherit; }
     </nav>
     <div class="head-end">
       <a class="btn btn-secondary btn-sm head-btn" href="#shop" aria-label="السلة، فيها 0 قطع" id="cart-link"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span class="count num" id="cart-count" aria-hidden="true">0</span></a>
+      <button class="btn btn-secondary btn-sm head-btn ref-btn" type="button" id="opts-btn" aria-haspopup="dialog" aria-label="المرجع: القياسات والخيارات"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>المرجع</span></button>
       <button class="btn btn-secondary btn-sm head-btn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span>القائمة</span></button>
     </div>
   </div>
@@ -447,23 +488,28 @@ button { font: inherit; color: inherit; }
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow reveal">استوديو خزف في جدة · دفعات صغيرة</p>
-        <h1 id="hero-title" class="reveal" style="--i:1" data-spec="Display 88→48 · lh 1.2">أوانٍ تُصنع ببطء.</h1>
-        <p class="lead reveal" style="--i:2" data-spec="Body L 20→18 · ink-2">وتُستخدم كل يوم. كل قطعة تتشكل باليد وتدخل الفرن مرتين، ونصنع من كل شكل عددًا قليلًا.</p>
-        <div class="hero-cta reveal" style="--i:3">
-          <a class="btn btn-primary btn-lg" href="#shop" data-spec="lg 48 · 1 primary">تسوّق المجموعة</a>
-          <a class="btn btn-text" href="#workshop">احجز ورشة <svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow"><span>استوديو خزف في جدة</span><span>دفعة يناير · 40 قطعة</span></p>
+        <div>
+          <h1 id="hero-title" class="hero-title" data-spec="Hero 126→58 · Markazi · lh 1.0"><span class="ln" style="--l:0"><span>أوانٍ تُصنع</span></span><span class="ln" style="--l:1"><span>ببطء.</span></span></h1>
+          <p class="lead" data-spec="Body L 20→18 · ink-2">وتُستخدم كل يوم. كل قطعة تتشكل باليد وتدخل الفرن مرتين، ونصنع من كل شكل عددًا قليلًا.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#shop" data-spec="lg 48 · 1 primary">تسوّق الدفعة</a>
+            <a class="btn btn-text" href="#shape">أو شكّل قطعتك <svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
       </div>
 
-      <figure class="stage reveal" style="--i:2" data-spec="photo 4:5 · r-media">
+      <figure class="stage" data-spec="photo to the edge · label 360">
         <div class="stage-photo">
-          <img id="stage-img" src="img/sand-vases-900.webp" srcset="img/sand-vases-540.webp 540w, img/sand-vases-900.webp 900w" sizes="(min-width: 960px) 46vw, 100vw" width="900" height="1350" alt="ثلاث جرار بطلاء رملي على قاعدة جبس" fetchpriority="high" decoding="async">
+          <img id="stage-img" src="img/sand-vases-900.webp" srcset="img/sand-vases-540.webp 540w, img/sand-vases-900.webp 900w" sizes="(min-width: 960px) 54vw, 100vw" width="900" height="1350" alt="ثلاث جرار بطلاء رملي على قاعدة جبس" fetchpriority="high" decoding="async">
         </div>
-        <figcaption class="stage-bar">
-          <p class="glaze-name" aria-live="polite"><span id="glaze-title">طلاء رملي</span><small id="glaze-note">مطفي، يبين لون الطين تحته</small></p>
+        <figcaption class="label">
+          <div class="label-head">
+            <p class="glaze-name" aria-live="polite"><span id="glaze-title">طلاء رملي</span><small id="glaze-note">مطفي، يبين لون الطين تحته</small></p>
+            <span class="label-no" aria-hidden="true">الطلاء 1 من 3</span>
+          </div>
           <fieldset class="glazes" data-spec="1 signature interaction">
             <legend class="vh">لون الطلاء</legend>
             <label><input type="radio" name="glaze" value="sand" checked><span style="--g:#D9C6AA">رملي</span></label>
@@ -472,18 +518,14 @@ button { font: inherit; color: inherit; }
           </fieldset>
         </figcaption>
       </figure>
+
+      <ul class="hero-facts" aria-label="عن الاستوديو" data-spec="hairline 1px · no cards">
+        <li><strong class="num">40</strong><span>قطعة بالكثير في كل دفعة</span></li>
+        <li><strong class="num">2</strong><span>حرقتين لكل قطعة</span></li>
+        <li><strong class="num">3</strong><span>أيام للشحن داخل المملكة</span></li>
+      </ul>
     </div>
   </section>
-
-  <div class="wrap">
-    <section class="facts reveal" aria-label="عن الاستوديو" data-spec="hairline 1px · no cards">
-      <ul>
-        <li><strong class="num">40</strong><span>قطعة بالكثير في كل دفعة</span></li>
-        <li><strong class="num">2</strong><span>حرقتين في الفرن لكل قطعة</span></li>
-        <li><strong class="num">3</strong><span>أيام عمل للشحن داخل المملكة</span></li>
-      </ul>
-    </section>
-  </div>
 
   <section class="section" id="shop" aria-labelledby="shop-title">
     <div class="wrap">
@@ -525,15 +567,37 @@ button { font: inherit; color: inherit; }
                 <stop offset="1" stop-color="#000" stop-opacity=".34"/>
               </linearGradient>
               <clipPath id="mk-clip"><path id="mk-clip-path"/></clipPath>
+              <linearGradient id="mk-wheel-g" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#8d857b"/><stop offset=".35" stop-color="#c9c2b6"/><stop offset=".6" stop-color="#b3ab9f"/><stop offset="1" stop-color="#7d766d"/>
+              </linearGradient>
+              <linearGradient id="mk-foot" x1="0" x2="0" y1="0" y2="1">
+                <stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/>
+              </linearGradient>
+              <radialGradient id="mk-inner" cx=".5" cy=".35" r=".7">
+                <stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset="1" stop-color="#000" stop-opacity=".2"/>
+              </radialGradient>
+              <filter id="mk-grain" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/>
+                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/>
+              </filter>
+              <filter id="mk-soft" x="-100%" y="-50%" width="300%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+              <filter id="mk-blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
             </defs>
-            <ellipse class="mk-wheel" cx="200" cy="432" rx="150" ry="16"/>
+            <ellipse class="mk-wheel-edge" cx="200" cy="438" rx="150" ry="17"/>
+            <ellipse class="mk-wheel-top" cx="200" cy="432" rx="150" ry="16"/>
             <circle class="mk-spin" id="mk-spin" r="3" cx="200" cy="448"/>
+            <ellipse id="mk-contact" cx="200" cy="431" rx="60" ry="6" fill="#000" fill-opacity=".38" filter="url(#mk-blur)"/>
             <path class="mk-body" id="mk-body"/>
             <g clip-path="url(#mk-clip)">
+              <rect x="0" y="0" width="400" height="470" filter="url(#mk-grain)" opacity=".5" style="mix-blend-mode: multiply"/>
+              <g id="mk-spots"></g>
               <g class="mk-lines" id="mk-lines"></g>
               <rect x="0" y="0" width="400" height="470" fill="url(#mk-shade)"/>
+              <ellipse id="mk-hl" fill="#fff" fill-opacity=".22" filter="url(#mk-soft)"/>
+              <rect id="mk-ao" x="0" width="400" fill="url(#mk-foot)"/>
             </g>
-            <ellipse id="mk-mouth" fill="#000" fill-opacity=".28"/>
+            <ellipse id="mk-mouth" fill="url(#mk-inner)"/>
+            <ellipse id="mk-lip" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.5"/>
             <line class="mk-guide" id="mk-guide" x1="200" x2="200" y1="40" y2="430"/>
             <g id="mk-handles"></g>
           </svg>
@@ -574,13 +638,13 @@ button { font: inherit; color: inherit; }
       <div class="story-side reveal">
         <h2 id="story-title" class="vh">من الطين للطاولة</h2>
         <blockquote>
-          <p data-spec="H3 32→26">نبغى القطعة تنستخدم كل صباح، مو تنحط على رف.</p>
+          <p data-spec="H1 72→44 · Markazi">نبغى القطعة تنستخدم كل صباح، مو تنحط على رف.</p>
           <footer>من ملاحظات الاستوديو</footer>
         </blockquote>
-        <figure class="story-photo">
-          <img src="img/wheel-900.webp" srcset="img/wheel-540.webp 540w, img/wheel-900.webp 900w" sizes="(min-width: 960px) 460px, 100vw" width="900" height="1350" alt="يدين عليها طين تشكّل جرة على الدولاب" loading="lazy" decoding="async">
-        </figure>
       </div>
+      <figure class="story-photo reveal" style="--i:1">
+          <img src="img/wheel-900.webp" srcset="img/wheel-540.webp 540w, img/wheel-900.webp 900w" sizes="(min-width: 960px) 40vw, 100vw" width="900" height="1350" alt="يدين عليها طين تشكّل جرة على الدولاب" loading="lazy" decoding="async">
+      </figure>
       <ol class="steps reveal" style="--i:1">
         <li><span class="d">أسبوع 1</span><div><h3>التشكيل</h3><p>نشكّل القطعة على الدولاب، ونخليها تنشف ببطء عشان ما تتشقق.</p></div></li>
         <li><span class="d">أسبوع 2</span><div><h3>الحرقة الأولى</h3><p>تدخل الفرن بدون طلاء، وتطلع صلبة وجاهزة تمتص الطلاء.</p></div></li>
@@ -660,17 +724,18 @@ button { font: inherit; color: inherit; }
       </div>
       <div><h3>المتجر</h3><ul><li><a href="#shop">الدفعة الحالية</a></li><li><a href="#faq">الشحن والاسترجاع</a></li></ul></div>
       <div><h3>الاستوديو</h3><ul><li><a href="#story">طريقتنا</a></li><li><a href="#workshop">الورش</a></li></ul></div>
-      <div><h3>المرجع</h3><ul><li><a href="#system">الأرقام</a></li><li><a href="README.md">README</a></li><li><a href="SITES.md">المواقع</a></li></ul></div>
-      <div><h3>الصور</h3><ul><li><a href="https://unsplash.com/@yana_hurska" rel="noopener">Yana Hurska</a></li><li><a href="https://unsplash.com/@courtneymcook" rel="noopener">Courtney Cook</a></li><li><a href="img/CREDITS.md">كل صورة ومصدرها</a></li></ul></div>
+      <div><h3>المرجع</h3><ul><li><a href="#system" data-open-system>الأرقام</a></li><li><a href="README.md">README</a></li><li><a href="SITES.md">المواقع</a></li></ul></div>
+      <div><h3>الصور</h3><ul><li><a href="https://unsplash.com/@yana_hurska" rel="noopener">Yana Hurska</a></li><li><a href="https://unsplash.com/@laptiteminimaliste" rel="noopener">Mélyna Côté</a></li><li><a href="https://unsplash.com/@courtneymcook" rel="noopener">Courtney Cook</a></li><li><a href="img/CREDITS.md">كل صورة ومصدرها</a></li></ul></div>
     </div>
     <div class="foot-legal"><span>النصوص مكتوبة لهذا المرجع. الصور من Unsplash، وأسماء المصورين تحت «الصور».</span><span class="num">2027</span></div>
   </div>
 </footer>
 
-<section class="system" id="system" aria-labelledby="sys-title">
-  <div class="wrap">
+<details class="system" id="system">
+  <summary><span class="wrap"><span>المرجع ورا الصفحة: الأرقام اللي بُنيت منها</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+  <div class="wrap system-body">
     <h2 id="sys-title" class="h2">المرجع ورا الصفحة</h2>
-    <p class="intro">كل اللي فوق مبني من هذي الأرقام بس. «القياسات» فوق تبين كل قاعدة على العنصر اللي يطبقها، و«الخيارات» تجرب الألوان والخطوط والزوايا.</p>
+    <p class="intro">كل اللي فوق مبني من هذي الأرقام بس. زر «المرجع» في الهيدر يفتح القياسات على كل عنصر، ويجرب الألوان والخطوط والزوايا.</p>
     <div class="sys-grid">
       <div class="panel">
         <h3>الخطوط <a href="rules/02-typography.md">القاعدة</a></h3>
@@ -703,15 +768,19 @@ button { font: inherit; color: inherit; }
       <a href="tokens.css">tokens.css</a>
     </div>
   </div>
-</section>
+</details>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
   <form class="sheet-body" id="opts" method="dialog">
     <div class="sheet-head">
-      <h2 id="sheet-title">الخيارات</h2>
+      <h2 id="sheet-title">المرجع</h2>
       <button class="icon-btn" type="submit" aria-label="سكّر"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-    <p class="hint">ولا خيار منها نهائي. القرار لصاحب المشروع.</p>
+    <div class="sheet-tools">
+      <button class="btn btn-secondary" type="button" id="specs-btn" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-ruler"/></svg>اعرض القياسات على الصفحة</button>
+      <a class="btn btn-text" href="#system" data-open-system>الأرقام كلها <svg class="i i-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <p class="hint">الخيارات تحت: ولا واحد منها نهائي. القرار لصاحب المشروع.</p>
     <fieldset class="opt"><legend>اتجاه الألوان</legend><div class="seg">
       <label><input type="radio" name="palette" value="paper"><span><i class="dot" style="--c:#F4F1EA"></i>ورقي</span></label>
       <label><input type="radio" name="palette" value="stone"><span><i class="dot" style="--c:#ECEEEE"></i>رمادي</span></label>
@@ -723,6 +792,7 @@ button { font: inherit; color: inherit; }
       <label><input type="radio" name="accent" value="blue"><span><i class="dot" style="--c:#2B4C7E"></i>أزرق</span></label>
     </div></fieldset>
     <fieldset class="opt"><legend>الخطوط</legend><div class="seg">
+      <label><input type="radio" name="type" value="markazi"><span>مركزي + Plex</span></label>
       <label><input type="radio" name="type" value="plex"><span>IBM Plex</span></label>
       <label><input type="radio" name="type" value="kufi"><span>كوفي + Instrument</span></label>
       <label><input type="radio" name="type" value="naskh"><span>نسخ + Newsreader</span></label>
@@ -757,10 +827,10 @@ button { font: inherit; color: inherit; }
     char: { t: 'طلاء فحمي', n: 'مطفي، تطلع فيه نقط الحديد', img: 'char-vase', alt: 'مزهرية فحمية بثلاث عرى على قاعدة جبس', pos: '30% 56%' }
   };
   const products = [
-    { id: 'p1', k: 'jar',  name: 'طقم ثلاث جرار',   glaze: 'sand', price: 480, tag: 'باقي 3', img: 'sand-trio',      alt: 'ثلاث جرار رملية بأشكال مختلفة' },
-    { id: 'p2', k: 'jar',  name: 'جرة الحليب',      glaze: 'milk', price: 220, tag: '',       img: 'white-jar',      alt: 'جرة بطلاء حليبي' },
-    { id: 'p3', k: 'vase', name: 'مزهرية بثلاث عرى', glaze: 'char', price: 260, tag: 'جديد',   img: 'held-vase-wall', alt: 'يد تمسك مزهرية فحمية بثلاث عرى قدام جدار طين' },
-    { id: 'p4', k: 'jug',  name: 'إبريق الماء',      glaze: 'char', price: 310, tag: '',       img: 'hands-jug',      alt: 'يدين تمسك إبريق فحمي بعنق طويل' }
+    { id: 'p1', k: 'jar',  name: 'طقم ثلاث جرار',   glaze: 'sand', size: '14 إلى 22 سم', price: 480, tag: 'باقي 3', img: 'sand-trio',      pos: '50% 50%', alt: 'ثلاث جرار رملية بأشكال مختلفة' },
+    { id: 'p2', k: 'jar',  name: 'جرة الحليب',      glaze: 'milk', size: '18 سم', price: 220, tag: '',       img: 'milk-jar',       big: 600, pos: '50% 60%', alt: 'جرة بيضاء مطفية بخطوط محفورة على قاعدة بيضاء' },
+    { id: 'p3', k: 'vase', name: 'مزهرية بثلاث عرى', glaze: 'char', size: '24 سم', price: 260, tag: 'جديد',   img: 'held-vase-wall', pos: '50% 50%', alt: 'يد تمسك مزهرية فحمية بثلاث عرى قدام جدار طين' },
+    { id: 'p4', k: 'jug',  name: 'إبريق الماء',      glaze: 'char', size: '30 سم', price: 310, tag: '',       img: 'hands-jug',      pos: '50% 50%', alt: 'يدين تمسك إبريق فحمي بعنق طويل' }
   ];
   const faqs = [
     ['القطع تتحمل غسالة الصحون والمايكرويف؟', 'إيه. الطلاء ينحرق على حرارة عالية، فما يتأثر بالغسالة ولا المايكرويف. بس لا تنقلها من الثلاجة للفرن على طول.'],
@@ -773,10 +843,13 @@ button { font: inherit; color: inherit; }
     <li class="product reveal" style="--i:${i}" data-k="${p.k}">
       <div class="product-media">
         ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}
-        <img src="img/${p.img}-540.webp" srcset="img/${p.img}-540.webp 540w, img/${p.img}-900.webp 900w" sizes="(min-width: 900px) 22vw, 50vw" width="540" height="810" alt="${esc(p.alt)}" loading="lazy" decoding="async">
+        <img src="img/${p.img}-540.webp" srcset="img/${p.img}-540.webp 540w, img/${p.img}-${p.big || 900}.webp ${p.big || 900}w" sizes="(min-width: 900px) 22vw, 50vw" width="540" height="810" alt="${esc(p.alt)}" style="object-position:${p.pos}" loading="lazy" decoding="async">
       </div>
-      <h3>${esc(p.name)}</h3>
-      <p class="meta"><span>${esc(glazes[p.glaze].t)}</span><span class="price num">${p.price} ريال</span></p>
+      <div class="plabel">
+        <span class="pno num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+        <h3>${esc(p.name)}</h3>
+        <p class="meta"><span>${esc(glazes[p.glaze].t)} · <span class="num">${esc(p.size)}</span></span><span class="price num">${p.price} ريال</span></p>
+      </div>
       <button class="btn btn-secondary btn-sm" type="button" data-add="${p.id}">أضف للسلة</button>
     </li>`).join('');
 
@@ -794,6 +867,7 @@ button { font: inherit; color: inherit; }
     const d = glazes[g];
     $('glaze-title').textContent = d.t;
     $('glaze-note').textContent = d.n;
+    document.querySelector('.label-no').textContent = `الطلاء ${Object.keys(glazes).indexOf(g) + 1} من 3`;
     const swap = () => {
       stageImg.srcset = `img/${d.img}-540.webp 540w, img/${d.img}-900.webp 900w`;
       stageImg.src = `img/${d.img}-900.webp`;
@@ -843,9 +917,12 @@ button { font: inherit; color: inherit; }
       cup:  { h: 12, rim: 4.5, neck: 4.4, belly: 4.2 }
     };
     const lim = { h: [10, 34], rim: [2, 9], neck: [1.5, 9], belly: [3.5, 13] };
-    const mColors = { sand: '#D9C6AA', milk: '#E9E4DA', char: '#3A3532' };
+    const mColors = { sand: '#D4BF9F', milk: '#E6E0D4', char: '#3A3532' };
     const mNames = { sand: 'رملي', milk: 'حليبي', char: 'فحمي' };
     let st = { ...shapes.jar }, glaze = 'sand', shapeName = 'jar';
+    // نقط الحديد في الطلاء الفحمي: ثابتة عشان ما ترقص مع السحب
+    let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const spotsSvg = Array.from({ length: 70 }, () => `<circle cx="${(60 + rnd() * 280).toFixed(1)}" cy="${(80 + rnd() * 350).toFixed(1)}" r="${(0.5 + rnd() * 1.3).toFixed(2)}" fill="#d8cbb8" fill-opacity="${(0.25 + rnd() * 0.45).toFixed(2)}"/>`).join('');
     const clamp = (v, [a, b]) => Math.min(b, Math.max(a, v));
     const pts = () => {
       const foot = Math.max(2, st.belly * 0.62);
@@ -893,7 +970,17 @@ button { font: inherit; color: inherit; }
       $('mk-body').setAttribute('d', d); $('mk-clip-path').setAttribute('d', d);
       $('mk-body').style.fill = mColors[glaze];
       const m = $('mk-mouth');
-      m.setAttribute('cx', CX); m.setAttribute('cy', Y(st.h)); m.setAttribute('rx', st.rim * K); m.setAttribute('ry', Math.max(3, st.rim * K * 0.2));
+      const ry = Math.max(3, st.rim * K * 0.2);
+      m.setAttribute('cx', CX); m.setAttribute('cy', Y(st.h)); m.setAttribute('rx', Math.max(2, st.rim * K - 3)); m.setAttribute('ry', Math.max(2, ry - 1.5));
+      const lip = $('mk-lip'); lip.setAttribute('cx', CX); lip.setAttribute('cy', Y(st.h)); lip.setAttribute('rx', st.rim * K); lip.setAttribute('ry', ry);
+      // ضوء من فوق اليسار: لمعة ناعمة على الجسم، وظل عند القاعدة وتحتها
+      const wide = Math.max(st.belly, st.neck, st.rim);
+      const hl = $('mk-hl'); hl.setAttribute('cx', CX - wide * K * 0.42); hl.setAttribute('cy', Y(st.h * 0.5)); hl.setAttribute('rx', Math.max(8, wide * K * 0.16)); hl.setAttribute('ry', st.h * K * 0.36);
+      const ao = $('mk-ao'); ao.setAttribute('y', Y(st.h)); ao.setAttribute('height', st.h * K);
+      const foot = Math.max(2, st.belly * 0.62);
+      $('mk-contact').setAttribute('rx', foot * K * 1.15);
+      $('mk-lines').parentNode.querySelector('rect').setAttribute('opacity', glaze === 'char' ? '.28' : '.5');
+      $('mk-spots').innerHTML = glaze === 'char' ? spotsSvg : '';
       // خطوط الدولاب: أثر الأصابع على الطين
       let lines = '';
       for (let y = BASE - 12; y > Y(st.h) + 6; y -= 13) lines += `<path d="M ${CX - 140} ${y} Q ${CX} ${y + 5} ${CX + 140} ${y}"/>`;
@@ -1023,7 +1110,7 @@ button { font: inherit; color: inherit; }
   const names = {
     palette: { paper: 'ورقي', stone: 'رمادي', night: 'داكن' },
     accent: { green: 'أخضر', clay: 'طيني', blue: 'أزرق' },
-    type: { plex: 'IBM Plex', kufi: 'كوفي', naskh: 'نسخ' },
+    type: { markazi: 'مركزي', plex: 'IBM Plex', kufi: 'كوفي', naskh: 'نسخ' },
     radius: { none: 'حادة', soft: 'ناعمة', pill: 'دائرية' }
   };
   const keys = Object.keys(names);
@@ -1069,9 +1156,9 @@ button { font: inherit; color: inherit; }
     $('config-code').textContent = `<html lang="ar" dir="rtl" data-palette="${root.dataset.palette}" data-accent="${root.dataset.accent}" data-type="${root.dataset.type}" data-radius="${root.dataset.radius}">`;
   };
   const typeRows = [
-    ['Display', 'font-size:var(--fs-display);line-height:var(--lh-display);font-family:var(--font-head);font-weight:600', 'أوانٍ'],
-    ['H1', 'font-size:var(--fs-h1);line-height:var(--lh-heading);font-family:var(--font-head);font-weight:600', 'ورشة السبت'],
-    ['H2', 'font-size:var(--fs-h2);line-height:var(--lh-heading);font-family:var(--font-head);font-weight:600', 'الدفعة الحالية'],
+    ['Display', 'font-size:var(--fs-display);line-height:var(--lh-display);font-family:var(--font-head);font-weight:var(--fw-head)', 'أوانٍ'],
+    ['H1', 'font-size:var(--fs-h1);line-height:var(--lh-heading);font-family:var(--font-head);font-weight:var(--fw-head)', 'ورشة السبت'],
+    ['H2', 'font-size:var(--fs-h2);line-height:var(--lh-heading);font-family:var(--font-head);font-weight:var(--fw-head)', 'الدفعة الحالية'],
     ['H3', 'font-size:var(--fs-h3);line-height:var(--lh-heading);font-weight:600', 'من الطين للطاولة'],
     ['Body', 'font-size:var(--fs-body)', 'كل قطعة تتشكل باليد · Hand-thrown'],
     ['Small', 'font-size:var(--fs-small);color:var(--ink-2)', 'مطفي، يبين لون الطين تحته']
@@ -1113,6 +1200,11 @@ button { font: inherit; color: inherit; }
     setTimeout(() => { b.textContent = 'انسخ'; }, 2000);
   });
 
+  /* ---------- الأرقام في الفوتر ---------- */
+  const openSystem = () => { $('system').open = true; };
+  document.querySelectorAll('[data-open-system]').forEach((a) => a.addEventListener('click', () => { if (sheet.open) sheet.close(); openSystem(); }));
+  if (location.hash === '#system') openSystem();
+
   /* ---------- القياسات ---------- */
   $('specs-btn').addEventListener('click', (e) => {
     const on = !root.classList.contains('specs');
@@ -1129,6 +1221,14 @@ button { font: inherit; color: inherit; }
     rmLine();
   });
   if (mq.addEventListener) mq.addEventListener('change', rmLine);
+
+  // دخول الواجهة: مرة وحدة بعد ما يحمل الخط، وبدونها مع تقليل الحركة
+  if (!reduced() && root.classList.contains('intro')) {
+    const go = () => requestAnimationFrame(() => root.classList.add('go'));
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    Promise.race([fontsReady, new Promise((r) => setTimeout(r, 900))]).then(() => stageImg.decode().catch(() => {})).then(go);
+    setTimeout(() => root.classList.remove('intro', 'go'), 3200);
+  }
 
   const items = [...document.querySelectorAll('.reveal')];
   if (!reduced() && 'IntersectionObserver' in window) {
